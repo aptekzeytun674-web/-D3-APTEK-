@@ -1,0 +1,17 @@
+{
+  "name": "D3 APTEK — Şəfalı əllər",
+  "short_name": "D3 APTEK",
+  "description": "D3 APTEK — Dərman kataloqu, aktual stok və WhatsApp ilə sürətli resept göndərmə tətbiqi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0d5c46",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
