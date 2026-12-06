@@ -15,49 +15,156 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mobile.css?v=5" />
+  <link rel="stylesheet" href="mobile.css?v=4" />
 </head>
 <body>
+
+  <!-- Top Info Bar -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <div class="topbar-info"><span id="openStatusBadge" class="status-pill open">● 08:00 – 23:00</span><a href="https://maps.app.goo.gl/TCy75XrgBKgc1NbC6" target="_blank" rel="noopener" class="topbar-link" data-i18n="addressShort">📍 Qara Qarayev 84 (HTC klinikasının yanı)</a></div>
-      <div class="topbar-actions"><a href="tel:+994993493977" class="topbar-phone">📞 +994 99 349-39-77</a><div class="lang-switch" role="group" aria-label="Language switcher"><button type="button" class="lang-btn active" data-lang="az">AZ</button><button type="button" class="lang-btn" data-lang="ru">RU</button><button type="button" class="lang-btn" data-lang="en">EN</button></div></div>
+      <div class="topbar-info">
+        <span id="openStatusBadge" class="status-pill open">● 08:00 – 23:00</span>
+        <a href="https://maps.app.goo.gl/TCy75XrgBKgc1NbC6" target="_blank" rel="noopener" class="topbar-link" data-i18n="addressShort">
+          📍 Qara Qarayev 84 (HTC klinikasının yanı)
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <a href="tel:+994993493977" class="topbar-phone">📞 +994 99 349-39-77</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="az">AZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- Header -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="D3 APTEK — ana səhifə"><div class="brand-logo" aria-hidden="true">D3</div><div><div class="brand-name">D3 APTEK</div><div class="brand-slogan" data-i18n="slogan">Şəfalı əllər</div></div></a>
-      <nav class="nav" aria-label="Əsas naviqasiya"><a href="#catalog" data-i18n="navCatalog">Dərmanlar</a><a href="#services" data-i18n="navServices">Xidmətlər</a><a href="#app-download" data-i18n="navApp">Mobil Tətbiq</a><a href="#contact" data-i18n="navContact">Ünvan və Əlaqə</a></nav>
-      <div class="header-cta"><button type="button" class="btn btn-secondary" id="installAppHeaderBtn" data-i18n="installAppShort">📲 Tətbiqi yüklə</button><button type="button" class="btn btn-outline" id="openBasketBtn"><span>🛍️</span><span data-i18n="selectedList">Seçilənlər</span><span class="badge-count" id="basketCount">0</span></button><button type="button" class="btn btn-primary" id="openRxModalBtn"><span>📄</span><span data-i18n="sendRx">Resept göndər</span></button></div>
+      <a href="#top" class="brand" aria-label="D3 APTEK — ana səhifə">
+        <div class="brand-logo" aria-hidden="true">D3</div>
+        <div>
+          <div class="brand-name">D3 APTEK</div>
+          <div class="brand-slogan" data-i18n="slogan">Şəfalı əllər</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Əsas naviqasiya">
+        <a href="#catalog" data-i18n="navCatalog">Dərmanlar</a>
+        <a href="#services" data-i18n="navServices">Xidmətlər</a>
+        <a href="#app-download" data-i18n="navApp">Mobil Tətbiq</a>
+        <a href="#contact" data-i18n="navContact">Ünvan və Əlaqə</a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" class="btn btn-secondary" id="installAppHeaderBtn" data-i18n="installAppShort">📲 Tətbiqi yüklə</button>
+        <button type="button" class="btn btn-outline" id="openBasketBtn">
+          <span>🛍️</span><span data-i18n="selectedList">Seçilənlər</span><span class="badge-count" id="basketCount">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="openRxModalBtn">
+          <span>📄</span><span data-i18n="sendRx">Resept göndər</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero"><div class="container hero-grid">
-      <div class="hero-content"><div class="hero-tag" data-i18n="heroTag">✨ Hər gün 08:00 – 23:00 xidmətinizdəyik</div><h1 data-i18n="heroTitle">D3 APTEK — Sağlamlığınız üçün şəfalı əllər</h1><p data-i18n="heroSubtitle">Orijinal dərman vasitələri, vitaminlər və uşaq məhsullarının aktual stok məlumatını yoxlayın, reseptinizi WhatsApp-la göndərin və peşəkar əczaçı məsləhəti alın.</p><div class="hero-buttons"><button type="button" class="btn btn-primary btn-lg" id="heroRxBtn" data-i18n="sendRxWhatsApp">📲 Resepti WhatsApp-la göndər</button><a href="#catalog" class="btn btn-secondary btn-lg" data-i18n="browseCatalog">Dərman kataloquna bax</a></div><div class="hero-stats"><div><strong>100%</strong><span data-i18n="statOriginal">Sertifikatlı məhsullar</span></div><div><strong>08:00–23:00</strong><span data-i18n="statHours">Həftənin 7 günü</span></div><div><strong>~5 dəq</strong><span data-i18n="statFast">WhatsApp cavab müddəti</span></div></div></div>
-      <aside class="hero-card"><div class="hero-card-header"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="quickRxTitle">Sürətli Resept və Məsləhət</span></div><p class="hero-card-desc" data-i18n="quickRxDesc">Həkim reseptinin şəklini çəkin və bizə göndərin — əczaçımız dərmanların mövcudluğunu və qiymətini dərhal bildirsin.</p><ul class="hero-checklist"><li data-i18n="check1">✔ Dəqiq stok və qiymət məlumatı</li><li data-i18n="check2">✔ Lazım olduqda eyni tərkibli alternativ təklifi</li><li data-i18n="check3">✔ Qara Qarayev 84 (HTC klinikasının yanı)</li></ul><a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full">💬 WhatsApp: +994 99 349-39-77</a></aside>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag" data-i18n="heroTag">✨ Hər gün 08:00 – 23:00 xidmətinizdəyik</div>
+          <h1 data-i18n="heroTitle">D3 APTEK — Sağlamlığınız üçün şəfalı əllər</h1>
+          <p data-i18n="heroSubtitle">Orijinal dərman vasitələri, vitaminlər və uşaq məhsullarının aktual stok məlumatını yoxlayın, reseptinizi WhatsApp-la göndərin və peşəkar əczaçı məsləhəti alın.</p>
+          <div class="hero-buttons">
+            <button type="button" class="btn btn-primary btn-lg" id="heroRxBtn" data-i18n="sendRxWhatsApp">📲 Resepti WhatsApp-la göndər</button>
+            <a href="#catalog" class="btn btn-secondary btn-lg" data-i18n="browseCatalog">Dərman kataloquna bax</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>100%</strong><span data-i18n="statOriginal">Sertifikatlı məhsullar</span></div>
+            <div><strong>08:00–23:00</strong><span data-i18n="statHours">Həftənin 7 günü</span></div>
+            <div><strong>~5 dəq</strong><span data-i18n="statFast">WhatsApp cavab müddəti</span></div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-card-header"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="quickRxTitle">Sürətli Resept və Məsləhət</span></div>
+          <p class="hero-card-desc" data-i18n="quickRxDesc">Həkim reseptinin şəklini çəkin və bizə göndərin — əczaçımız dərmanların mövcudluğunu və qiymətini dərhal bildirsin.</p>
+          <ul class="hero-checklist">
+            <li data-i18n="check1">✔ Dəqiq stok və qiymət məlumatı</li>
+            <li data-i18n="check2">✔ Lazım olduqda eyni tərkibli alternativ təklifi</li>
+            <li data-i18n="check3">✔ Qara Qarayev 84 (HTC klinikasının yanı)</li>
+          </ul>
+          <a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full">💬 WhatsApp: +994 99 349-39-77</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 data-i18n="catalogTitle">Dərman Kataloqu</h2><p data-i18n="catalogSub">Ad və ya aktiv maddəyə görə axtarın, aktual mövcudluq durumunu izləyin</p></div>
+          <label class="toggle-stock"><input type="checkbox" id="onlyInStock" /><span data-i18n="onlyAvailable">Yalnız stokda olanlar</span></label>
+        </div>
+        <div class="controls-bar">
+          <div class="search-box"><span class="search-icon" aria-hidden="true">🔍</span><input type="search" id="searchInput" placeholder="Dərman adı və ya aktiv maddə..." /><button type="button" id="clearSearch" class="clear-btn" aria-label="Axtarışı təmizlə">✕</button></div>
+          <div class="categories" id="categoryTabs" aria-label="Məhsul kateqoriyaları">
+            <button type="button" class="cat-btn active" data-cat="all" data-i18n="catAll">Hamısı</button>
+            <button type="button" class="cat-btn" data-cat="vitamins" data-i18n="catVitamins">Vitaminlər</button>
+            <button type="button" class="cat-btn" data-cat="painkiller" data-i18n="catPainkiller">Ağrıkəsicilər</button>
+            <button type="button" class="cat-btn" data-cat="cold" data-i18n="catCold">Qrip və İnfeksiya</button>
+            <button type="button" class="cat-btn" data-cat="kids" data-i18n="catKids">Uşaq üçün</button>
+            <button type="button" class="cat-btn" data-cat="skincare" data-i18n="catSkincare">Dəriyə qulluq</button>
+          </div>
+        </div>
+        <div id="medicineGrid" class="med-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state hidden"><p data-i18n="noResults">Axtarışınıza uyğun dərman tapılmadı. WhatsApp ilə əczaçımızdan soruşa bilərsiniz.</p><a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="askPharmacist">Əczaçıdan soruş</a></div>
+      </div>
+    </section>
+
+    <!-- PWA -->
+    <section id="app-download" class="section">
+      <div class="container"><div class="app-banner">
+        <div class="app-banner-content"><span class="hero-tag" data-i18n="appBadge">📱 D3 APTEK Mobil Tətbiqi</span><h2 data-i18n="appTitle">Aptekimiz həmişə telefonunuzda olsun</h2><p data-i18n="appDesc">Play Market və ya App Store gözləmədən D3 APTEK tətbiqini bir toxunuşla telefonunuzun əsas ekranına yükləyin. Sürətli giriş, ani resept göndərmə və aktual stok yoxlanışı.</p>
+          <div class="app-buttons"><button type="button" id="installAppMainBtn" class="btn btn-primary btn-lg" data-i18n="installAppBtn">⬇️ Tətbiqi telefona yüklə</button><button type="button" id="iosGuideBtn" class="btn btn-secondary btn-lg" data-i18n="iosGuideBtn">🍏 iPhone (iOS) üçün təlimat</button></div>
+        </div>
+        <div class="app-mockup"><div class="phone-frame"><div class="phone-icon">D3</div><strong>D3 APTEK</strong><span data-i18n="slogan">Şəfalı əllər</span><small data-i18n="appMockStatus">✓ Quraşdırılmağa hazırdır</small></div></div>
+      </div></div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section section-alt"><div class="container">
+      <div class="section-head"><div><h2 data-i18n="servicesTitle">Niyə D3 APTEK?</h2><p data-i18n="servicesSub">Hər bir müştəriyə qayğı və peşəkar yanaşma</p></div></div>
+      <div class="features-grid">
+        <article class="feature-card"><div class="feature-icon" aria-hidden="true">🛡️</div><h3 data-i18n="feat1Title">Zəmanətli Keyfiyyət</h3><p data-i18n="feat1Desc">Bütün preparatlar rəsmi distribyutorlardan alınır və temperatur rejiminə tam uyğun saxlanılır.</p></article>
+        <article class="feature-card"><div class="feature-icon" aria-hidden="true">👨‍⚕️</div><h3 data-i18n="feat2Title">Peşəkar Əczaçı Dəstəyi</h3><p data-i18n="feat2Desc">Dərmanların qəbul qaydası, uyğunluğu və əks-göstərişləri barədə ətraflı izah alırsınız.</p></article>
+        <article class="feature-card"><div class="feature-icon" aria-hidden="true">📲</div><h3 data-i18n="feat3Title">Onlayn Resept Yoxlanışı</h3><p data-i18n="feat3Desc">Aptekə gəlməzdən əvvəl reseptinizi göndərin, dərmanlarınızı sizin üçün hazırlayaq.</p></article>
+      </div>
     </div></section>
 
-    <section id="catalog" class="section"><div class="container">
-      <div class="section-head"><div><h2 data-i18n="catalogTitle">Dərman Kataloqu</h2><p data-i18n="catalogSub">Ad və ya aktiv maddəyə görə axtarın, aktual mövcudluq durumunu izləyin</p></div><label class="toggle-stock"><input type="checkbox" id="onlyInStock" /><span data-i18n="onlyAvailable">Yalnız stokda olanlar</span></label></div>
-      <div class="controls-bar"><div class="search-box"><span class="search-icon" aria-hidden="true">🔍</span><input type="search" id="searchInput" placeholder="Dərman adı və ya aktiv maddə..." /><button type="button" id="clearSearch" class="clear-btn" aria-label="Axtarışı təmizlə">✕</button></div><div class="categories" id="categoryTabs" aria-label="Məhsul kateqoriyaları"><button type="button" class="cat-btn active" data-cat="all" data-i18n="catAll">Hamısı</button><button type="button" class="cat-btn" data-cat="vitamins" data-i18n="catVitamins">Vitaminlər</button><button type="button" class="cat-btn" data-cat="painkiller" data-i18n="catPainkiller">Ağrıkəsicilər</button><button type="button" class="cat-btn" data-cat="cold" data-i18n="catCold">Qrip və İnfeksiya</button><button type="button" class="cat-btn" data-cat="kids" data-i18n="catKids">Uşaq üçün</button><button type="button" class="cat-btn" data-cat="skincare" data-i18n="catSkincare">Dəriyə qulluq</button></div></div>
-      <div id="medicineGrid" class="med-grid" aria-live="polite"></div><div id="emptyState" class="empty-state hidden"><p data-i18n="noResults">Axtarışınıza uyğun dərman tapılmadı. WhatsApp ilə əczaçımızdan soruşa bilərsiniz.</p><a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="askPharmacist">Əczaçıdan soruş</a></div>
+    <!-- Contact -->
+    <section id="contact" class="section"><div class="container contact-grid">
+      <div class="contact-card"><div><div class="brand-slogan" data-i18n="slogan">Şəfalı əllər</div><h2>D3 APTEK</h2></div>
+        <div class="contact-list">
+          <div class="contact-item"><span aria-hidden="true">📍</span><div><strong data-i18n="lblAddress">Ünvan</strong><p data-i18n="fullAddress">Qara Qarayev 84 (HTC klinikasının yanı), Bakı</p></div></div>
+          <div class="contact-item"><span aria-hidden="true">🕒</span><div><strong data-i18n="lblHours">İş saatları</strong><p data-i18n="fullHours">Hər gün: 08:00 – 23:00</p></div></div>
+          <div class="contact-item"><span aria-hidden="true">📞</span><div><strong data-i18n="lblPhone">Telefon & WhatsApp</strong><p><a href="tel:+994993493977">+994 99 349-39-77</a></p></div></div>
+        </div>
+        <div class="contact-buttons"><a href="https://maps.app.goo.gl/TCy75XrgBKgc1NbC6" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="openMap">🗺️ Xəritədə aç (Google Maps)</a><a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="writeWhatsApp">💬 WhatsApp yaz</a></div>
+      </div>
+      <div class="map-box"><iframe title="D3 APTEK Location" src="https://maps.google.com/maps?q=Qara%20Qarayev%2084%20Baku&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div></section>
-
-    <section id="app-download" class="section"><div class="container"><div class="app-banner"><div class="app-banner-content"><span class="hero-tag" data-i18n="appBadge">📱 D3 APTEK Mobil Tətbiqi</span><h2 data-i18n="appTitle">Aptekimiz həmişə telefonunuzda olsun</h2><p data-i18n="appDesc">Play Market və ya App Store gözləmədən D3 APTEK tətbiqini bir toxunuşla telefonunuzun əsas ekranına yükləyin.</p><div class="app-buttons"><button type="button" id="installAppMainBtn" class="btn btn-primary btn-lg" data-i18n="installAppBtn">⬇️ Tətbiqi telefona yüklə</button><button type="button" id="iosGuideBtn" class="btn btn-secondary btn-lg" data-i18n="iosGuideBtn">🍏 iPhone (iOS) üçün təlimat</button></div></div><div class="app-mockup"><div class="phone-frame"><div class="phone-icon">D3</div><strong>D3 APTEK</strong><span data-i18n="slogan">Şəfalı əllər</span><small data-i18n="appMockStatus">✓ Quraşdırılmağa hazırdır</small></div></div></div></div></section>
-
-    <section id="services" class="section section-alt"><div class="container"><div class="section-head"><div><h2 data-i18n="servicesTitle">Niyə D3 APTEK?</h2><p data-i18n="servicesSub">Hər bir müştəriyə qayğı və peşəkar yanaşma</p></div></div><div class="features-grid"><article class="feature-card"><div class="feature-icon" aria-hidden="true">🛡️</div><h3 data-i18n="feat1Title">Zəmanətli Keyfiyyət</h3><p data-i18n="feat1Desc">Bütün preparatlar rəsmi distribyutorlardan alınır və temperatur rejiminə tam uyğun saxlanılır.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">👨‍⚕️</div><h3 data-i18n="feat2Title">Peşəkar Əczaçı Dəstəyi</h3><p data-i18n="feat2Desc">Dərmanların qəbul qaydası, uyğunluğu və əks-göstərişləri barədə ətraflı izah alırsınız.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">📲</div><h3 data-i18n="feat3Title">Onlayn Resept Yoxlanışı</h3><p data-i18n="feat3Desc">Aptekə gəlməzdən əvvəl reseptinizi göndərin, dərmanlarınızı sizin üçün hazırlayaq.</p></article></div></div></section>
-
-    <section id="contact" class="section"><div class="container contact-grid"><div class="contact-card"><div><div class="brand-slogan" data-i18n="slogan">Şəfalı əllər</div><h2>D3 APTEK</h2></div><div class="contact-list"><div class="contact-item"><span aria-hidden="true">📍</span><div><strong data-i18n="lblAddress">Ünvan</strong><p data-i18n="fullAddress">Qara Qarayev 84 (HTC klinikasının yanı), Bakı</p></div></div><div class="contact-item"><span aria-hidden="true">🕒</span><div><strong data-i18n="lblHours">İş saatları</strong><p data-i18n="fullHours">Hər gün: 08:00 – 23:00</p></div></div><div class="contact-item"><span aria-hidden="true">📞</span><div><strong data-i18n="lblPhone">Telefon & WhatsApp</strong><p><a href="tel:+994993493977">+994 99 349-39-77</a></p></div></div></div><div class="contact-buttons"><a href="https://maps.app.goo.gl/TCy75XrgBKgc1NbC6" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="openMap">🗺️ Xəritədə aç (Google Maps)</a><a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="writeWhatsApp">💬 WhatsApp yaz</a></div></div><div class="map-box"><iframe title="D3 APTEK Location" src="https://maps.google.com/maps?q=Qara%20Qarayev%2084%20Baku&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
   </main>
 
   <footer class="footer"><div class="container footer-inner"><div><strong>D3 APTEK — <span data-i18n="slogan">Şəfalı əllər</span></strong><p class="disclaimer" data-i18n="disclaimer">Saytdakı məlumatlar tanışlıq xarakteri daşıyır. Dərman vasitələrini qəbul etməzdən əvvəl həkim və ya əczaçı ilə məsləhətləşin.</p></div><div class="footer-meta"><a href="admin.html" class="admin-secret-link" title="Kataloq idarəetməsi">© 2026 D3 APTEK</a></div></div></footer>
 
-  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-backdrop" data-close="detailModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="detailModal" aria-label="Bağla">✕</button><div id="detailContent"></div></div></div>
-  <div id="rxModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-backdrop" data-close="rxModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="rxModal" aria-label="Bağla">✕</button><h3 data-i18n="rxModalTitle">📄 Resepti WhatsApp ilə göndər</h3><p class="modal-sub" data-i18n="rxModalDesc">Məlumatları doldurun və reseptin şəklini seçin.</p><form id="rxForm" class="rx-form"><label><span data-i18n="lblYourName">Adınız</span><input type="text" id="rxName" required /></label><label><span data-i18n="lblYourPhone">Əlaqə nömrəniz</span><input type="tel" id="rxPhone" /></label><label><span data-i18n="lblRxPhoto">Reseptin şəkli</span><input type="file" id="rxFile" accept="image/*" /></label><div id="rxPreviewWrap" class="rx-preview hidden"><img id="rxPreviewImg" alt="Resept önizləmə" /><small data-i18n="rxAttachHint">WhatsApp açıldıqda şəkli 📎 ilə göndərin.</small></div><label><span data-i18n="lblNote">Əlavə qeydiniz</span><textarea id="rxNote" rows="3"></textarea></label><button type="submit" class="btn btn-whatsapp btn-full btn-lg" data-i18n="btnSendWa">📲 WhatsApp-a keç və göndər</button></form></div></div>
-  <div id="basketModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-backdrop" data-close="basketModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="basketModal" aria-label="Bağla">✕</button><h3 data-i18n="basketTitle">🛍️ Seçilmiş dərmanlar</h3><div id="basketItems" class="basket-list"></div><div id="basketFooter" class="basket-footer"></div></div></div>
-  <div id="installModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-backdrop" data-close="installModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="installModal" aria-label="Bağla">✕</button><h3 data-i18n="installModalTitle">📲 D3 APTEK Tətbiqini Yüklə</h3><p class="modal-sub" data-i18n="installModalDesc">Telefonunuzun əsas ekranına əlavə edin:</p><div class="install-steps"><div class="install-step"><strong>🍏 iPhone (Safari):</strong><p data-i18n="iosStepText">Paylaş → “Əsas ekrana əlavə et” → Əlavə et.</p></div><div class="install-step"><strong>🤖 Android (Chrome):</strong><p data-i18n="androidStepText">⋮ menyusuna basın → “Tətbiqi quraşdır” seçin.</p></div></div></div></div>
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Dərman məlumatları"><div class="modal-backdrop" data-close="detailModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="detailModal" aria-label="Bağla">✕</button><div id="detailContent"></div></div></div>
+  <div id="rxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Resept göndər"><div class="modal-backdrop" data-close="rxModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="rxModal" aria-label="Bağla">✕</button><h3 data-i18n="rxModalTitle">📄 Resepti WhatsApp ilə göndər</h3><p class="modal-sub" data-i18n="rxModalDesc">Məlumatları doldurun və reseptin şəklini seçin. WhatsApp açıldıqda seçdiyiniz şəkli çata əlavə etməyiniz kifayətdir.</p>
+    <form id="rxForm" class="rx-form"><label><span data-i18n="lblYourName">Adınız</span><input type="text" id="rxName" required placeholder="Məs: Elvin Məmmədov" /></label><label><span data-i18n="lblYourPhone">Əlaqə nömrəniz</span><input type="tel" id="rxPhone" placeholder="+994 50 000-00-00" /></label><label><span data-i18n="lblRxPhoto">Reseptin şəkli (önizləmə üçün)</span><input type="file" id="rxFile" accept="image/*" /></label><div id="rxPreviewWrap" class="rx-preview hidden"><img id="rxPreviewImg" alt="Resept önizləmə" /><small data-i18n="rxAttachHint">⚠️ WhatsApp pəncərəsi açıldıqda 📎 (şəkil) düyməsi ilə bu fotonu göndərin.</small></div><label><span data-i18n="lblNote">Əlavə qeydiniz</span><textarea id="rxNote" rows="3" placeholder="Məs: Bu dərmanların qiymətini və mövcudluğunu bilmək istəyirəm..."></textarea></label><button type="submit" class="btn btn-whatsapp btn-full btn-lg" data-i18n="btnSendWa">📲 WhatsApp-a keç və göndər</button></form>
+  </div></div>
+  <div id="basketModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Seçilmiş dərmanlar"><div class="modal-backdrop" data-close="basketModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="basketModal" aria-label="Bağla">✕</button><h3 data-i18n="basketTitle">🛍️ Seçilmiş dərmanlar</h3><div id="basketItems" class="basket-list"></div><div id="basketFooter" class="basket-footer"></div></div></div>
+  <div id="installModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Tətbiqi quraşdır"><div class="modal-backdrop" data-close="installModal"></div><div class="modal-box"><button type="button" class="modal-close" data-close="installModal" aria-label="Bağla">✕</button><h3 data-i18n="installModalTitle">📲 D3 APTEK Tətbiqini Yüklə</h3><p class="modal-sub" data-i18n="installModalDesc">Telefonunuzun əsas ekranına əlavə etmək üçün bu 3 sadə addımı yerinə yetirin:</p><div class="install-steps"><div class="install-step"><strong>🍏 iPhone (Safari):</strong><p data-i18n="iosStepText">Aşağıdakı Paylaş düyməsinə basın → “Əsas ekrana əlavə et” seçin → Əlavə et basın.</p></div><div class="install-step"><strong>🤖 Android (Chrome):</strong><p data-i18n="androidStepText">Sağ yuxarıdakı ⋮ menyusuna basın → “Tətbiqi quraşdır” və ya “Əsas ekrana əlavə et” seçin.</p></div></div></div></div>
   <a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="float-wa" aria-label="WhatsApp ilə yaz">💬</a>
   <script src="app.js"></script>
 </body>
