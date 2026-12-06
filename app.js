@@ -6,7 +6,9 @@ const I18N = {
     addressShort: "📍 Qara Qarayev 84 (HTC klinikasının yanı)",
     navCatalog: "Dərmanlar",
     navServices: "Xidmətlər",
+    navApp: "Mobil Tətbiq",
     navContact: "Ünvan və Əlaqə",
+    installAppShort: "📲 Tətbiqi yüklə",
     selectedList: "Seçilənlər",
     sendRx: "Resept göndər",
     heroTag: "✨ Hər gün 08:00 – 23:00 xidmətinizdəyik",
@@ -34,6 +36,16 @@ const I18N = {
     catSkincare: "Dəriyə qulluq",
     noResults: "Axtarışınıza uyğun dərman tapılmadı. WhatsApp ilə əczaçımızdan soruşa bilərsiniz.",
     askPharmacist: "Əczaçıdan soruş",
+    appBadge: "📱 D3 APTEK Mobil Tətbiqi",
+    appTitle: "Aptekimiz həmişə telefonunuzda olsun",
+    appDesc: "Play Market və ya App Store gözləmədən D3 APTEK tətbiqini bir toxunuşla telefonunuzun əsas ekranına yükləyin. Sürətli giriş, ani resept göndərmə və aktual stok yoxlanışı.",
+    installAppBtn: "⬇️ Tətbiqi telefona yüklə",
+    iosGuideBtn: "🍏 iPhone (iOS) üçün təlimat",
+    appMockStatus: "✓ Quraşdırılmağa hazırdır",
+    installModalTitle: "📲 D3 APTEK Tətbiqini Yüklə",
+    installModalDesc: "Telefonunuzun əsas ekranına əlavə etmək üçün bu sadə addımları yerinə yetirin:",
+    iosStepText: "Aşağıdakı Paylaş (Share ⬆️) düyməsinə basın → \"Əsas ekrana əlavə et\" (Add to Home Screen) seçin → Əlavə et basın.",
+    androidStepText: "Sağ yuxarıdakı ⋮ (3 nöqtə) menyusuna basın → \"Tətbiqi quraşdır\" (Install app) və ya \"Əsas ekrana əlavə et\" seçin.",
     servicesTitle: "Niyə D3 APTEK?",
     servicesSub: "Hər bir müştəriyə qayğı və peşəkar yanaşma",
     feat1Title: "Zəmanətli Keyfiyyət",
@@ -61,6 +73,9 @@ const I18N = {
     usageLbl: "İstifadə qaydası",
     warningLbl: "Xəbərdarlıq",
     askMedWa: "💬 WhatsApp-da bu dərmanı soruş",
+    waSingleIntro: "Salam D3 APTEK! Bu dərman haqqında məlumat almaq istəyirəm:",
+    waListIntro: "Salam D3 APTEK! Seçdiyim dərmanların mövcudluğunu bilmək istəyirəm:",
+    waRxIntro: "Salam D3 APTEK! Resept göndərirəm:",
     rxModalTitle: "📄 Resepti WhatsApp ilə göndər",
     rxModalDesc: "Məlumatları doldurun və reseptin şəklini seçin. WhatsApp açıldıqda seçdiyiniz şəkli çata əlavə etməyiniz kifayətdir.",
     lblYourName: "Adınız",
@@ -80,7 +95,9 @@ const I18N = {
     addressShort: "📍 Кара Караева 84 (рядом с клиникой HTC)",
     navCatalog: "Препараты",
     navServices: "Услуги",
+    navApp: "Приложение",
     navContact: "Адрес и контакты",
+    installAppShort: "📲 Скачать",
     selectedList: "Выбранные",
     sendRx: "Отправить рецепт",
     heroTag: "✨ Работаем ежедневно с 08:00 до 23:00",
@@ -108,6 +125,16 @@ const I18N = {
     catSkincare: "Уход за кожей",
     noResults: "По вашему запросу ничего не найдено. Вы можете уточнить наличие у фармацевта в WhatsApp.",
     askPharmacist: "Спросить фармацевта",
+    appBadge: "📱 Мобильное приложение D3 APTEK",
+    appTitle: "Наша аптека всегда в вашем телефоне",
+    appDesc: "Установите приложение D3 APTEK на главный экран телефона в одно касание без App Store и Google Play. Быстрый доступ, отправка рецептов и проверка наличия.",
+    installAppBtn: "⬇️ Установить приложение",
+    iosGuideBtn: "🍏 Инструкция для iPhone (iOS)",
+    appMockStatus: "✓ Готово к установке",
+    installModalTitle: "📲 Установка приложения D3 APTEK",
+    installModalDesc: "Чтобы добавить приложение на экран телефона, выполните эти шаги:",
+    iosStepText: "Нажмите кнопку «Поделиться» (Share ⬆️) внизу → выберите «На экран „Домой“» → нажмите «Добавить».",
+    androidStepText: "Нажмите ⋮ (три точки) в правом верхнем углу → выберите «Установить приложение» или «Добавить на гл. экран».",
     servicesTitle: "Почему D3 APTEK?",
     servicesSub: "Забота и профессиональный подход к каждому клиенту",
     feat1Title: "Гарантия качества",
@@ -135,6 +162,9 @@ const I18N = {
     usageLbl: "Способ применения",
     warningLbl: "Предупреждение",
     askMedWa: "💬 Уточнить этот препарат в WhatsApp",
+    waSingleIntro: "Здравствуйте, D3 APTEK! Хочу уточнить информацию об этом препарате:",
+    waListIntro: "Здравствуйте, D3 APTEK! Хочу уточнить наличие выбранных препаратов:",
+    waRxIntro: "Здравствуйте, D3 APTEK! Отправляю рецепт:",
     rxModalTitle: "📄 Отправить рецепт в WhatsApp",
     rxModalDesc: "Заполните данные и выберите фото рецепта. Когда откроется WhatsApp, просто прикрепите выбранное фото.",
     lblYourName: "Ваше имя",
@@ -154,7 +184,9 @@ const I18N = {
     addressShort: "📍 84 Gara Garayev Ave (next to HTC Clinic)",
     navCatalog: "Medicines",
     navServices: "Services",
+    navApp: "Mobile App",
     navContact: "Location & Contact",
+    installAppShort: "📲 Get App",
     selectedList: "Selected",
     sendRx: "Send Prescription",
     heroTag: "✨ Open daily from 08:00 to 23:00",
@@ -182,6 +214,16 @@ const I18N = {
     catSkincare: "Skincare",
     noResults: "No medicines matched your search. You can ask our pharmacist directly on WhatsApp.",
     askPharmacist: "Ask Pharmacist",
+    appBadge: "📱 D3 APTEK Mobile App",
+    appTitle: "Keep our pharmacy right on your phone",
+    appDesc: "Install the D3 APTEK app on your home screen in one tap without App Store or Google Play. Instant access, prescription upload, and live stock check.",
+    installAppBtn: "⬇️ Install App on Phone",
+    iosGuideBtn: "🍏 iPhone (iOS) Guide",
+    appMockStatus: "✓ Ready to install",
+    installModalTitle: "📲 Install D3 APTEK App",
+    installModalDesc: "Follow these simple steps to add D3 APTEK to your home screen:",
+    iosStepText: "Tap the Share (⬆️) button at the bottom → choose \"Add to Home Screen\" → tap Add.",
+    androidStepText: "Tap ⋮ (three dots) at the top right → choose \"Install app\" or \"Add to Home screen\".",
     servicesTitle: "Why D3 APTEK?",
     servicesSub: "Care and professional guidance for every customer",
     feat1Title: "Guaranteed Quality",
@@ -209,6 +251,9 @@ const I18N = {
     usageLbl: "Usage",
     warningLbl: "Warning",
     askMedWa: "💬 Ask about this medicine on WhatsApp",
+    waSingleIntro: "Hello D3 APTEK! I would like to ask about this medicine:",
+    waListIntro: "Hello D3 APTEK! I would like to check availability for these medicines:",
+    waRxIntro: "Hello D3 APTEK! Sending a prescription:",
     rxModalTitle: "📄 Send Prescription via WhatsApp",
     rxModalDesc: "Fill in your details and choose a prescription photo. Once WhatsApp opens, simply attach the photo in the chat.",
     lblYourName: "Your Name",
@@ -231,8 +276,10 @@ let selectedCategory = "all";
 let searchQuery = "";
 let onlyInStock = false;
 let basket = JSON.parse(localStorage.getItem("d3_basket") || "[]");
+let deferredInstallPrompt = null;
 
 async function init() {
+  registerPWA();
   try {
     const res = await fetch("medicines.json?v=" + Date.now());
     medicines = await res.json();
@@ -243,6 +290,26 @@ async function init() {
   updateOpenStatus();
   updateBasketUI();
   bindEvents();
+}
+
+function registerPWA() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+}
+
+async function triggerInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  } else {
+    openModal("installModal");
+  }
 }
 
 function updateOpenStatus() {
@@ -272,6 +339,17 @@ function applyLanguage(lang) {
   updateOpenStatus();
   renderMedicines();
   renderBasketModal();
+}
+
+function getImageHtml(item, name, isDetail = false) {
+  if (item.image && item.image.trim()) {
+    const cls = isDetail ? 'class="detail-img"' : "";
+    return isDetail
+      ? `<img ${cls} src="${item.image}" alt="${name}" onerror="this.style.display='none'" />`
+      : `<div class="med-img-wrap"><img src="${item.image}" alt="${name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'med-img-placeholder\\'>💊<span>D3 APTEK</span></div>'" /></div>`;
+  }
+  if (isDetail) return "";
+  return `<div class="med-img-wrap"><div class="med-img-placeholder">💊<span>D3 APTEK</span></div></div>`;
 }
 
 function renderMedicines() {
@@ -304,6 +382,7 @@ function renderMedicines() {
     return `
       <article class="med-card">
         <div>
+          ${getImageHtml(item, data.name, false)}
           <div class="med-badges">
             <span class="pill pill-${item.status}">${t["status_" + item.status]}</span>
             <span class="pill ${item.prescription ? "pill-rx" : "pill-otc"}">
@@ -336,7 +415,7 @@ window.openDetail = function(id) {
   const t = I18N[currentLang];
 
   const waText = encodeURIComponent(
-    `Salam D3 APTEK! Bu dərman haqqında məlumat almaq istəyirəm:\n• ${data.name} (${item.price} ${item.currency})`
+    `${t.waSingleIntro}\n• ${data.name} (${item.price} ${item.currency})`
   );
 
   document.getElementById("detailContent").innerHTML = `
@@ -348,6 +427,7 @@ window.openDetail = function(id) {
     </div>
     <h3>${data.name}</h3>
     <div class="med-active">${data.active} — <strong>${item.price} ${item.currency}</strong></div>
+    ${getImageHtml(item, data.name, true)}
     <p style="margin-top:10px;">${data.short}</p>
 
     <div class="detail-block">
@@ -416,7 +496,7 @@ function renderBasketModal() {
   }).join("\n");
 
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Salam D3 APTEK! Seçdiyim dərmanların mövcudluğunu bilmək istəyirəm:\n\n${listLines}`
+    `${t.waListIntro}\n\n${listLines}`
   )}`;
 
   footer.innerHTML = `
@@ -437,6 +517,10 @@ function bindEvents() {
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
+
+  document.getElementById("installAppHeaderBtn").addEventListener("click", triggerInstall);
+  document.getElementById("installAppMainBtn").addEventListener("click", triggerInstall);
+  document.getElementById("iosGuideBtn").addEventListener("click", () => openModal("installModal"));
 
   document.getElementById("searchInput").addEventListener("input", e => {
     searchQuery = e.target.value;
@@ -474,7 +558,6 @@ function bindEvents() {
     el.addEventListener("click", () => closeModal(el.dataset.close));
   });
 
-  // Prescription image preview
   document.getElementById("rxFile").addEventListener("change", e => {
     const file = e.target.files[0];
     const wrap = document.getElementById("rxPreviewWrap");
@@ -490,20 +573,20 @@ function bindEvents() {
     reader.readAsDataURL(file);
   });
 
-  // Send Prescription to WhatsApp
   document.getElementById("rxForm").addEventListener("submit", e => {
     e.preventDefault();
+    const t = I18N[currentLang];
     const name = document.getElementById("rxName").value.trim();
     const phone = document.getElementById("rxPhone").value.trim();
     const note = document.getElementById("rxNote").value.trim();
     const hasPhoto = document.getElementById("rxFile").files.length > 0;
 
     const msg = [
-      "Salam D3 APTEK! Resept göndərirəm:",
-      `• Ad: ${name}`,
-      phone ? `• Telefon: ${phone}` : "",
-      hasPhoto ? "• Resept şəkli: İndi çata əlavə edirəm 📎" : "",
-      note ? `• Qeyd: ${note}` : ""
+      t.waRxIntro,
+      `• Ad / Name: ${name}`,
+      phone ? `• Tel: ${phone}` : "",
+      hasPhoto ? "• Resept şəkli / Photo: 📎" : "",
+      note ? `• Qeyd / Note: ${note}` : ""
     ].filter(Boolean).join("\n");
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
