@@ -16,7 +16,6 @@
     .admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .admin-bottom-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 
-    /* Login Lock Screen */
     .lock-screen {
       min-height: 85vh;
       display: grid;
@@ -66,11 +65,11 @@
       <div id="lockError" class="lock-error hidden">Kod yanlışdır. Yenidən cəhd edin.</div>
 
       <button type="submit" class="btn btn-primary btn-full">Daxil ol</button>
-      <a href="index.html" class="btn btn-secondary btn-full">← Əsas sayta qayıt</a>
+      <a href="./index.html" class="btn btn-secondary btn-full">← Əsas sayta qayıt</a>
     </form>
   </div>
 
-  <!-- Əsas Admin Paneli (Şifrə doğru olduqda görünür) -->
+  <!-- Əsas Admin Paneli -->
   <div id="adminApp" class="admin-wrap hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
       <div>
@@ -80,11 +79,10 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button type="button" id="copyJsonBtn" class="btn btn-outline">📋 JSON-u kopyala</button>
         <button type="button" id="downloadJsonBtn" class="btn btn-primary">⬇️ medicines.json yüklə</button>
-        <button type="button" id="logoutTopBtn" class="btn btn-secondary">← Əsas sayta çıx</button>
+        <a href="./index.html" class="btn btn-secondary exit-link">← Əsas sayta çıx</a>
       </div>
     </div>
 
-    <!-- Mövcud dərmanların sürətli status/qiymət dəyişimi -->
     <div class="admin-card">
       <div class="admin-toolbar">
         <h3>Mövcud dərmanlar (<span id="medCount">0</span>)</h3>
@@ -106,7 +104,6 @@
       </div>
     </div>
 
-    <!-- Yeni dərman əlavə et -->
     <div class="admin-card">
       <h3 style="margin-bottom:14px;">+ Yeni dərman əlavə et</h3>
       <form id="addMedForm" style="display:grid;gap:14px;">
@@ -163,15 +160,13 @@
       </form>
     </div>
 
-    <!-- Aşağı çıxış paneli -->
     <div class="admin-card admin-bottom-actions">
-      <span style="color:var(--text-muted);font-size:14px;">İşi bitirdikdən sonra sessiyanı bağlayıb əsas sayta qayıda bilərsiniz.</span>
-      <button type="button" id="logoutBottomBtn" class="btn btn-secondary">← Əsas sayta çıx</button>
+      <span style="color:var(--text-muted);font-size:14px;">İşi bitirdikdən sonra əsas sayta qayıda bilərsiniz.</span>
+      <a href="./index.html" class="btn btn-secondary exit-link">← Əsas sayta çıx</a>
     </div>
   </div>
 
   <script>
-    // Öz şifrənizi aşağıdakı dırnaqların arasına yazın:
     const ADMIN_PASS = "d3aptek2026";
     const AUTH_KEY = "d3_admin_auth";
 
@@ -188,10 +183,11 @@
       }
     }
 
-    function exitToMainSite() {
-      sessionStorage.removeItem(AUTH_KEY);
-      window.location.href = "index.html";
-    }
+    document.querySelectorAll(".exit-link").forEach(link => {
+      link.addEventListener("click", () => {
+        sessionStorage.removeItem(AUTH_KEY);
+      });
+    });
 
     document.getElementById("loginForm").addEventListener("submit", e => {
       e.preventDefault();
@@ -207,13 +203,10 @@
       }
     });
 
-    document.getElementById("logoutTopBtn").addEventListener("click", exitToMainSite);
-    document.getElementById("logoutBottomBtn").addEventListener("click", exitToMainSite);
-
     async function loadList() {
       dataLoaded = true;
       try {
-        const res = await fetch("medicines.json?v=" + Date.now());
+        const res = await fetch("./medicines.json?v=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
         list = await res.json();
         if (!Array.isArray(list)) list = [];
