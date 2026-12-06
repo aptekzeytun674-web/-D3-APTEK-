@@ -6,15 +6,15 @@
   <title>D3 APTEK — Kataloq İdarəetmə (JSON)</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .admin-wrap { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+    .admin-wrap { max-width: 980px; margin: 32px auto; padding: 0 20px; }
     .admin-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
     label { font-size: 13px; font-weight: 600; display: grid; gap: 5px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -22,17 +22,21 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
       <div>
         <h1>D3 APTEK — Kataloq Redaktoru</h1>
-        <p style="color:var(--text-muted)">Dəyişiklikləri edin, hazır <code>medicines.json</code> faylını yükləyib GitHub-a atın.</p>
+        <p style="color:var(--text-muted)">Dəyişiklikləri edin, <code>medicines.json</code> faylını yükləyin və ya JSON-u kopyalayın.</p>
       </div>
-      <div style="display:flex;gap:10px;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a href="index.html" class="btn btn-secondary">← Sayta qayıt</a>
+        <button id="copyJsonBtn" class="btn btn-outline">📋 JSON-u kopyala</button>
         <button id="downloadJsonBtn" class="btn btn-primary">⬇️ medicines.json yüklə</button>
       </div>
     </div>
 
     <!-- Mövcud dərmanların sürətli status/qiymət dəyişimi -->
     <div class="admin-card">
-      <h3 style="margin-bottom:14px;">Mövcud dərmanlar (Sürətli status və qiymət dəyişimi)</h3>
+      <div class="admin-toolbar">
+        <h3>Mövcud dərmanlar (<span id="medCount">0</span>)</h3>
+        <input type="text" id="adminSearch" placeholder="Dərman adına görə axtar..." style="max-width:260px;" />
+      </div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -109,6 +113,7 @@
 
   <script>
     let list = [];
+    let filterText = "";
 
     async function loadList() {
       const res = await fetch("medicines.json?v=" + Date.now());
@@ -118,10 +123,17 @@
 
     function renderTable() {
       const tbody = document.getElementById("adminTableBody");
-      tbody.innerHTML = list.map((m, i) => `
+      document.getElementById("medCount").textContent = list.length;
+      const q = filterText.toLowerCase().trim();
+
+      const rows = list
+        .map((m, i) => ({ m, i }))
+        .filter(({ m }) => !q || m.az.name.toLowerCase().includes(q) || m.az.active.toLowerCase().includes(q));
+
+      tbody.innerHTML = rows.map(({ m, i }) => `
         <tr>
           <td><strong>${m.az.name}</strong><br><small style="color:var(--text-muted)">${m.az.active}</small></td>
-          <td><input type="text" value="${m.price}" style="width:85px" onchange="list[${i}].price=this.value" /></td>
+          <td><input type="text" value="${m.price}" style="width:85px" oninput="list[${i}].price=this.value" /></td>
           <td>
             <select onchange="list[${i}].status=this.value">
               <option value="in_stock" ${m.status==="in_stock"?"selected":""}>Stokda var</option>
@@ -139,6 +151,11 @@
       list.splice(idx, 1);
       renderTable();
     };
+
+    document.getElementById("adminSearch").addEventListener("input", e => {
+      filterText = e.target.value;
+      renderTable();
+    });
 
     document.getElementById("addMedForm").addEventListener("submit", e => {
       e.preventDefault();
@@ -173,6 +190,11 @@
       });
       e.target.reset();
       renderTable();
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(JSON.stringify(list, null, 2));
+      alert("JSON mətni kopyalandı!");
     });
 
     document.getElementById("downloadJsonBtn").addEventListener("click", () => {
