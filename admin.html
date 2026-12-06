@@ -2,343 +2,180 @@
 <html lang="az">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>D3 APTEK — Kataloq İdarəetmə (JSON)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d5c46" />
+  <title>D3 APTEK — Məhsul idarəetməsi</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .hidden { display: none !important; }
-    .admin-wrap { max-width: 1040px; margin: 32px auto; padding: 0 20px; }
-    .admin-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
-    label { font-size: 13px; font-weight: 600; display: grid; gap: 5px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    .admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .admin-bottom-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-
-    .lock-screen {
-      min-height: 85vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
-    .lock-box {
-      width: 100%;
-      max-width: 400px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 14px;
-    }
-    .lock-error {
-      color: var(--danger);
-      background: var(--danger-bg);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .admin-page{max-width:1120px;margin:0 auto;padding:24px 18px 56px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}.admin-top p,.muted{color:var(--text-muted)}.admin-layout{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.4fr);gap:20px;align-items:start}.admin-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.admin-card h2{font-size:20px;margin-bottom:8px}.admin-form{display:grid;gap:13px}.admin-form label,.token-box label{display:grid;gap:6px;font-weight:650;font-size:13px}.admin-form input,.admin-form select,.token-box input,.admin-search{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff}.admin-form input:focus,.admin-form select:focus,.token-box input:focus,.admin-search:focus{outline:3px solid #0d5c4622;border-color:var(--primary)}.admin-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap}.admin-actions .btn{flex:1}.token-box{display:grid;gap:10px}.token-hint{font-size:12px;color:var(--text-muted);line-height:1.55}.notice{padding:12px 14px;border-radius:12px;background:#fff5df;color:#714812;font-size:13px;line-height:1.5;margin:12px 0}.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.product-list{display:grid;gap:10px}.product-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border:1px solid var(--border);border-radius:13px;padding:13px}.product-row strong{display:block;overflow-wrap:anywhere}.product-row small{color:var(--text-muted)}.product-row .row-actions{display:flex;gap:7px}.product-row .btn{padding:8px 10px}.admin-status{min-height:22px;font-size:13px;font-weight:650}.admin-status.error{color:var(--danger)}.admin-status.success{color:var(--ok)}.admin-status.info{color:var(--primary)}.admin-footer{font-size:12px;color:var(--text-muted);margin-top:12px}.hidden{display:none!important}
+    @media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-page{padding-top:16px}.admin-card{padding:17px}}
+    @media(max-width:480px){.admin-form .form-row{grid-template-columns:1fr}.product-row{grid-template-columns:1fr}.product-row .row-actions .btn{flex:1}.admin-top h1{font-size:25px}.admin-actions{display:grid;grid-template-columns:1fr}}
   </style>
 </head>
 <body>
+  <main class="admin-page">
+    <header class="admin-top">
+      <div><div class="brand-slogan">D3 APTEK · İDARƏETMƏ</div><h1>Məhsul kataloqu</h1><p>Məhsulları əlavə et, düzəlt və canlı saytda yayımla.</p></div>
+      <a href="index.html" class="btn btn-secondary">← Sayta qayıt</a>
+    </header>
 
-  <!-- Şifrə Giriş Pəncərəsi -->
-  <div id="lockScreen" class="lock-screen">
-    <div class="lock-box">
-      <form id="loginForm" style="display:grid;gap:14px;">
-        <div>
-          <div class="brand-slogan">D3 APTEK — Şəfalı əllər</div>
-          <h2 style="margin-top:4px;">Admin Girişi</h2>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">
-            Kataloqu idarə etmək üçün giriş kodunu daxil edin.
-          </p>
-        </div>
+    <div class="notice"><strongVacib:</strong> Bu statik saytda dəyişikliklər GitHub-a yayımlanmasa, yalnız bu brauzerdə qalır. Canlı yayımlamaq üçün aşağıdakı GitHub tokenini daxil edin. Token yadda saxlanmır. Kataloq məlumatlarını və dərman istifadəsi mətnlərini dərc etməzdən əvvəl yoxlayın.</div>
 
-        <label>
-          <span>Giriş kodu</span>
-          <input type="password" id="passInput" required placeholder="Kodunuzu yazın..." autocomplete="current-password" />
-        </label>
-
-        <div id="lockError" class="lock-error hidden">Kod yanlışdır. Yenidən cəhd edin.</div>
-
-        <button type="submit" class="btn btn-primary btn-full">Daxil ol</button>
-      </form>
-
-      <a href="index.html" class="btn btn-secondary btn-full">← Əsas sayta qayıt</a>
-    </div>
-  </div>
-
-  <!-- Əsas Admin Paneli -->
-  <div id="adminApp" class="admin-wrap hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
-      <div>
-        <h1>D3 APTEK — Kataloq Redaktoru</h1>
-        <p style="color:var(--text-muted)">Dəyişiklikləri edin, <code>medicines.json</code> faylını yükləyin və ya JSON-u kopyalayın.</p>
+    <section class="admin-card token-box" aria-labelledby="publishTitle">
+      <h2 id="publishTitle">Canlı yayımlama</h2>
+      <label for="githubToken">GitHub fine-grained token (Contents: Read and write)</label>
+      <input id="githubToken" type="password" autocomplete="off" placeholder="Tokeni yalnız yayımlama zamanı daxil edin" />
+      <p class="token-hint">Token yalnız yaddaşda istifadə olunur və səhifəni bağlayanda silinir. Yalnız bu repoya giriş hüququ olan, mümkün qədər məhdud müddətli token yaradın. Heç vaxt tokeni başqalarına göndərməyin. “Yayımla” GitHub-д `medicines.json` faylını commit edir; GitHub Pages yenilənməsi bir neçə dəqiqə çəkə bilər.</p>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-primary" id="publishBtn">⬆️ Dəyişiklikləri saytda yayımla</button>
+        <button type="button" class="btn btn-secondary" id="downloadBtn">⬇️ JSON ehtiyat nüsxəsi</button>
+        <button type="button" class="btn btn-secondary" id="importBtn">📂 JSON-dan bərpa et</button>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden" />
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" id="copyJsonBtn" class="btn btn-outline">📋 JSON-u kopyala</button>
-        <button type="button" id="downloadJsonBtn" class="btn btn-primary">⬇️ medicines.json yüklə</button>
-        <a href="index.html" onclick="sessionStorage.removeItem('d3_admin_auth')" class="btn btn-secondary">← Əsas sayta çıx</a>
-      </div>
+      <p id="statusMessage" class="admin-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="admin-layout">
+      <section class="admin-card" aria-labelledby="formTitle">
+        <h2 id="formTitle">Yeni məhsul əlavə et</h2>
+        <p class="muted" style="font-size:13px;margin-bottom:16px">AZ məlumatları doldurun. RU/EN tərcümələri boş qalarsa AZ mətnləri göstəriləcək.</p>
+        <form id="productForm" class="admin-form">
+          <input type="hidden" id="productId" />
+          <label>Məhsulun adı (AZ) *<input id="nameAz" required maxlength="120" /></label>
+          <div class="form-row"><label>Aktiv maddə (AZ)<input id="activeAz" maxlength="120" /></label><label>Qiymət (AZN) *<input id="price" required type="number" min="0" step="0.01" inputmode="decimal" placeholder="12.50" /></label></div>
+          <div class="form-row"><label>Kateqoriya<select id="category"><option value="vitamins">Vitaminlər</option><option value="painkiller">Ağrıkəsicilər</option><option value="cold">Qrip və infeksiya</option><option value="kids">Uşaq üçün</option><option value="skincare">Dəriyə qulluq</option></select></label><label>Mövcudluq<select id="stock"><option value="in_stock">Stokda var</option><option value="low_stock">Az qalıb</option><option value="out_of_stock">Bitib</option></select></label></div>
+          <label>Şəkil linki (istəyə bağlı)<input id="image" type="url" placeholder="https://..." /></label>
+          <label>Qısa məlumat (AZ)<input id="shortAz" maxlength="240" /></label>
+          <label>RU adı (istəyə bağlı)<input id="nameRu" maxlength="120" /></label>
+          <label>EN adı (istəyə bağlı)<input id="nameEn" maxlength="120" /></label>
+          <label><span><input id="prescription" type="checkbox" style="width:auto;min-height:auto" /> Reseptlə satılır</span></label>
+          <div class="admin-actions"><button class="btn btn-primary" id="saveProductBtn" type="submit">＋ Məhsulu əlavə et</button><button class="btn btn-secondary hidden" id="cancelEditBtn" type="button">Ləğv et</button></div>
+        </form>
+      </section>
+
+      <section class="admin-card" aria-labelledby="productsTitle">
+        <div class="admin-toolbar"><div><h2 id="productsTitle">Məhsullar <span id="productCount">0</span></h2><p class="muted" style="font-size:13px">Dəyişikliklər yayımlanana qədər qaralama olaraq qalır.</p></div><input id="productSearch" class="admin-search" type="search" placeholder="Adla axtar..." aria-label="Məhsullarda axtar" /></div>
+        <div id="productList" class="product-list"></div>
+        <p class="admin-footer">Silmə və dəyişikliklər dərhal canlı sayta getmir. Yoxlayıb sonra “Dəyişiklikləri saytda yayımla” düyməsini basın.</p>
+      </section>
     </div>
+  </main>
+<script>
+(() => {
+  "use strict";
+  const OWNER = "aptekzeytun674-web";
+  const REPO = "-D3-APTEK-";
+  const BRANCH = "main";
+  const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/contents/medicines.json`;
+  const RAW_URL = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/medicines.json`;
+  const $ = id => document.getElementById(id);
+  let products = [];
+  let fileSha = "";
+  let loading = false;
 
-    <div class="admin-card">
-      <div class="admin-toolbar">
-        <h3>Mövcud dərmanlar (<span id="medCount">0</span>)</h3>
-        <input type="text" id="adminSearch" placeholder="Dərman adına görə axtar..." style="max-width:260px;" />
-      </div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Dərman (AZ)</th>
-              <th>Şəkil linki (URL və ya images/ad.jpg)</th>
-              <th>Qiymət (AZN)</th>
-              <th>Status</th>
-              <th>Sil</th>
-            </tr>
-          </thead>
-          <tbody id="adminTableBody"></tbody>
-        </table>
-      </div>
-    </div>
+  function text(value) { return String(value ?? ""); }
+  function escapeHtml(value) { return text(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char])); }
+  function say(message, kind="info") { const el=$("statusMessage"); el.textContent=message; el.className=`admin-status ${kind}`; }
+  function locale(item, lang, field) { return text(item[lang]?.[field] || item.az?.[field] || ""); }
 
-    <div class="admin-card">
-      <h3 style="margin-bottom:14px;">+ Yeni dərman əlavə et</h3>
-      <form id="addMedForm" style="display:grid;gap:14px;">
-        <div class="grid-2">
-          <label>Şəkil linki (isteğe bağlı)<input type="text" id="fImage" placeholder="https://... və ya images/d3.jpg" /></label>
-          <div class="grid-3">
-            <label>Qiymət (AZN)<input type="text" id="fPrice" required placeholder="12.50" /></label>
-            <label>Kateqoriya
-              <select id="fCategory">
-                <option value="vitamins">Vitaminlər</option>
-                <option value="painkiller">Ağrıkəsicilər</option>
-                <option value="cold">Qrip və İnfeksiya</option>
-                <option value="kids">Uşaq üçün</option>
-                <option value="skincare">Dəriyə qulluq</option>
-              </select>
-            </label>
-            <label>Resept tələbi
-              <select id="fRx">
-                <option value="false">Reseptsiz</option>
-                <option value="true">Reseptli</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <label>Ad (AZ)<input type="text" id="azName" required /></label>
-          <label>Ad (RU)<input type="text" id="ruName" required /></label>
-          <label>Ad (EN)<input type="text" id="enName" required /></label>
-        </div>
-
-        <div class="grid-3">
-          <label>Aktiv maddə (AZ)<input type="text" id="azActive" required /></label>
-          <label>Aktiv maddə (RU)<input type="text" id="ruActive" required /></label>
-          <label>Aktiv maddə (EN)<input type="text" id="enActive" required /></label>
-        </div>
-
-        <div class="grid-3">
-          <label>Qısa təsvir (AZ)<textarea id="azShort" rows="2" required></textarea></label>
-          <label>Qısa təsvir (RU)<textarea id="ruShort" rows="2" required></textarea></label>
-          <label>Qısa təsvir (EN)<textarea id="enShort" rows="2" required></textarea></label>
-        </div>
-
-        <div class="grid-3">
-          <label>İstifadə qaydası (AZ)<input type="text" id="azUsage" required /></label>
-          <label>İstifadə qaydası (RU)<input type="text" id="ruUsage" required /></label>
-          <label>İstifadə qaydası (EN)<input type="text" id="enUsage" required /></label>
-        </div>
-
-        <div class="grid-3">
-          <label>Xəbərdarlıq (AZ)<input type="text" id="azWarn" required /></label>
-          <label>Xəbərdarlıq (RU)<input type="text" id="ruWarn" required /></label>
-          <label>Xəbərdarlıq (EN)<input type="text" id="enWarn" required /></label>
-        </div>
-
-        <button type="submit" class="btn btn-primary">+ Siyahıya əlavə et</button>
-      </form>
-    </div>
-
-    <div class="admin-card admin-bottom-actions">
-      <span style="color:var(--text-muted);font-size:14px;">İşi bitirdikdən sonra əsas sayta qayıda bilərsiniz.</span>
-      <a href="index.html" onclick="sessionStorage.removeItem('d3_admin_auth')" class="btn btn-secondary">← Əsas sayta çıx</a>
-    </div>
-  </div>
-
-  <script>
-    const ADMIN_PASS = "d3aptek2026";
-    const AUTH_KEY = "d3_admin_auth";
-
-    let list = [];
-    let filterText = "";
-    let dataLoaded = false;
-
-    function checkAuth() {
-      const authed = sessionStorage.getItem(AUTH_KEY) === "1";
-      document.getElementById("lockScreen").classList.toggle("hidden", authed);
-      document.getElementById("adminApp").classList.toggle("hidden", !authed);
-      if (authed && !dataLoaded) {
-        loadList();
-      }
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const entered = document.getElementById("passInput").value;
-      const errEl = document.getElementById("lockError");
-      if (entered === ADMIN_PASS) {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        errEl.classList.add("hidden");
-        document.getElementById("passInput").value = "";
-        checkAuth();
-      } else {
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    async function loadList() {
-      dataLoaded = true;
+  async function loadProducts() {
+    say("Kataloq yüklənir…");
+    try {
+      const response = await fetch(`${RAW_URL}?t=${Date.now()}`, { cache:"no-store" });
+      if (!response.ok) throw new Error(`Kataloq yüklənmədi (HTTP ${response.status}).`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("medicines.json siyahı formatında deyil.");
+      products = data;
       try {
-        const res = await fetch("./medicines.json?v=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        list = await res.json();
-        if (!Array.isArray(list)) list = [];
-      } catch (err) {
-        console.error("medicines.json oxunmadı:", err);
-        list = [];
-      }
-      renderTable();
+        const meta = await fetch(`${API_URL}?ref=${BRANCH}`, { headers:{Accept:"application/vnd.github+json"}, cache:"no-store" });
+        if (meta.ok) fileSha = (await meta.json()).sha || "";
+      } catch (_) { /* editing/export still work if GitHub API is temporarily unavailable */ }
+      render();
+      say(`${products.length} məhsul yükləndi. Dəyişiklikdən sonra yayımlama düyməsini basın.`, "success");
+    } catch (error) {
+      products=[]; render(); say(`${error.message} İnternet bağlantısını yoxlayıb səhifəni yeniləyin.`, "error");
     }
+  }
 
-    function renderTable() {
-      const tbody = document.getElementById("adminTableBody");
-      document.getElementById("medCount").textContent = list.length;
-      const q = filterText.toLowerCase().trim();
+  function render() {
+    const q=$("productSearch").value.trim().toLocaleLowerCase("az");
+    $("productCount").textContent=products.length;
+    const list=$("productList");
+    const rows=products.map((item,index)=>({item,index})).filter(({item})=>!q || [locale(item,"az","name"),locale(item,"az","active"),locale(item,"ru","name"),locale(item,"en","name")].some(v=>v.toLocaleLowerCase("az").includes(q)));
+    if (!rows.length) { list.innerHTML='<p class="muted">Məhsul tapılmadı.</p>'; return; }
+    list.innerHTML=rows.map(({item,index})=>`<article class="product-row"><div><strong>${escapeHtml(locale(item,"az","name") || "Adsız məhsul")}</strong><small>${escapeHtml(item.price)} AZN · ${escapeHtml(item.status || "in_stock")}${item.prescription ? " · Reseptli" : ""}</small></div><div class="row-actions"><button type="button" class="btn btn-secondary" data-edit="${index}">Düzəlt</button><button type="button" class="btn btn-secondary" data-delete="${index}" aria-label="${escapeHtml(locale(item,"az","name"))} məhsulunu sil">Sil</button></div></article>`).join("");
+  }
 
-      const rows = list
-        .map((m, i) => ({ m, i }))
-        .filter(({ m }) => {
-          const azName = (m.az && m.az.name) ? m.az.name.toLowerCase() : "";
-          const azActive = (m.az && m.az.active) ? m.az.active.toLowerCase() : "";
-          return !q || azName.includes(q) || azActive.includes(q);
-        });
+  function setEditMode(item=null) {
+    $("productForm").reset();
+    $("productId").value=item?.id || "";
+    $("nameAz").value=locale(item||{},"az","name");
+    $("activeAz").value=locale(item||{},"az","active");
+    $("price").value=item?.price ?? "";
+    $("category").value=item?.category || "vitamins";
+    $("stock").value=item?.status || "in_stock";
+    $("image").value=item?.image || "";
+    $("shortAz").value=locale(item||{},"az","short");
+    $("nameRu").value=locale(item||{},"ru","name");
+    $("nameEn").value=locale(item||{},"en","name");
+    $("prescription").checked=Boolean(item?.prescription);
+    $("formTitle").textContent=item ? "Məhsulu düzəlt" : "Yeni məhsul əlavə et";
+    $("saveProductBtn").textContent=item ? "Dəyişiklikləri saxla" : "＋ Məhsulu əlavə et";
+    $("cancelEditBtn").classList.toggle("hidden",!item);
+    if (item) $("productForm").scrollIntoView({behavior:"smooth",block:"start"});
+  }
 
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">Dərman tapılmadı.</td></tr>`;
-        return;
-      }
+  function fromForm() {
+    const existingId=$("productId").value;
+    const old=products.find(product=>product.id===existingId);
+    const az={...(old?.az||{}),name:$("nameAz").value.trim(),active:$("activeAz").value.trim(),short:$("shortAz").value.trim(),usage:old?.az?.usage||"",warning:old?.az?.warning||""};
+    const ru={...(old?.ru||{}),name:$("nameRu").value.trim()||az.name,active:old?.ru?.active||az.active,short:old?.ru?.short||az.short,usage:old?.ru?.usage||az.usage,warning:old?.ru?.warning||az.warning};
+    const en={...(old?.en||{}),name:$("nameEn").value.trim()||az.name,active:old?.en?.active||az.active,short:old?.en?.short||az.short,usage:old?.en?.usage||az.usage,warning:old?.en?.warning||az.warning};
+    return {id:existingId||`med-${crypto.randomUUID()}`,price:Number($("price").value).toFixed(2),currency:"AZN",status:$("stock").value,prescription:$("prescription").checked,category:$("category").value,image:$("image").value.trim(),az,ru,en};
+  }
 
-      tbody.innerHTML = rows.map(({ m, i }) => `
-        <tr>
-          <td><strong>${m.az && m.az.name ? m.az.name : ""}</strong><br><small style="color:var(--text-muted)">${m.az && m.az.active ? m.az.active : ""}</small></td>
-          <td><input type="text" value="${m.image || ""}" placeholder="https://..." style="min-width:170px" oninput="updateImage(${i}, this.value)" /></td>
-          <td><input type="text" value="${m.price || ""}" style="width:80px" oninput="updatePrice(${i}, this.value)" /></td>
-          <td>
-            <select onchange="updateStatus(${i}, this.value)">
-              <option value="in_stock" ${m.status === "in_stock" ? "selected" : ""}>Stokda var</option>
-              <option value="low_stock" ${m.status === "low_stock" ? "selected" : ""}>Az qalıb</option>
-              <option value="out_of_stock" ${m.status === "out_of_stock" ? "selected" : ""}>Bitib</option>
-            </select>
-          </td>
-          <td><button type="button" class="btn btn-secondary btn-sm" onclick="removeItem(${i})">Sil</button></td>
-        </tr>
-      `).join("");
-    }
+  $("productForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const item=fromForm();
+    const index=products.findIndex(product=>product.id===item.id);
+    if(index>=0) products[index]=item; else products.unshift(item);
+    render(); setEditMode(); say("Dəyişiklik qaralamaya saxlandı. Hamıya göstərmək üçün yayımlayın.","success");
+  });
 
-    window.updateImage = function(idx, val) {
-      if (list[idx]) list[idx].image = val.trim();
-    };
-    window.updatePrice = function(idx, val) {
-      if (list[idx]) list[idx].price = val;
-    };
-    window.updateStatus = function(idx, val) {
-      if (list[idx]) list[idx].status = val;
-    };
-    window.removeItem = function(idx) {
-      if (idx < 0 || idx >= list.length) return;
-      list.splice(idx, 1);
-      renderTable();
-    };
+  $("cancelEditBtn").addEventListener("click",()=>setEditMode());
+  $("productSearch").addEventListener("input",render);
+  $("productList").addEventListener("click",event=>{
+    const edit=event.target.closest("[data-edit]");
+    const remove=event.target.closest("[data-delete]");
+    if(edit) setEditMode(products[Number(edit.dataset.edit)]);
+    if(remove){const index=Number(remove.dataset.delete);const name=locale(products[index]||{},"az","name");if(confirm(`“${name}” məhsulu siyahıdan silinsin?`)){products.splice(index,1);render();say("Məhsul qaralamadan silindi. Dəyişikliyi canlı yayımlamağı unutmayın.","info");}}
+  });
 
-    document.getElementById("adminSearch").addEventListener("input", e => {
-      filterText = e.target.value;
-      renderTable();
-    });
+  function base64Unicode(value) { const bytes=new TextEncoder().encode(value); let binary=""; for(let i=0;i<bytes.length;i+=0x8000) binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000)); return btoa(binary); }
+  $("publishBtn").addEventListener("click",async()=>{
+    const token=$("githubToken").value.trim();
+    if(!token){say("Yayımlamaq üçün GitHub tokenini daxil edin.","error");$("githubToken").focus();return;}
+    if(loading)return;
+    loading=true; const button=$("publishBtn");button.disabled=true;button.textContent="Yayımlanır…";say("GitHub-a dəyişiklik göndərilir…");
+    try {
+      let sha=fileSha;
+      if(!sha){const get=await fetch(`${API_URL}?ref=${BRANCH}`,{headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});if(!get.ok)throw new Error(`Fayl metadatası alınmadı (HTTP ${get.status}). Token icazəsini və repozitoriyanı yoxlayın.`);sha=(await get.json()).sha;}
+      const response=await fetch(API_URL,{method:"PUT",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({message:"Update pharmacy product catalog",content:base64Unicode(JSON.stringify(products,null,2)+"\n"),sha,branch:BRANCH})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.message||`GitHub API xətası (HTTP ${response.status}).`);
+      fileSha=result.content?.sha||"";
+      $("githubToken").value="";
+      say("Uğurla yayımlandı! GitHub Pages yenilənəndən sonra yeni məhsullar hamıda görünəcək (adətən bir neçə dəqiqə).", "success");
+    } catch(error) { say(`${error.message} Tokenə bu repo üçün Contents: Read and write icazəsi verildiyinə əmin olun.`,"error"); }
+    finally { loading=false;button.disabled=false;button.textContent="⬆️ Dəyişiklikləri saytda yayımla"; }
+  });
 
-    document.getElementById("addMedForm").addEventListener("submit", e => {
-      e.preventDefault();
-      list.unshift({
-        id: "med-" + Date.now(),
-        price: document.getElementById("fPrice").value.trim(),
-        currency: "AZN",
-        status: "in_stock",
-        prescription: document.getElementById("fRx").value === "true",
-        category: document.getElementById("fCategory").value,
-        image: document.getElementById("fImage").value.trim(),
-        az: {
-          name: document.getElementById("azName").value.trim(),
-          active: document.getElementById("azActive").value.trim(),
-          short: document.getElementById("azShort").value.trim(),
-          usage: document.getElementById("azUsage").value.trim(),
-          warning: document.getElementById("azWarn").value.trim()
-        },
-        ru: {
-          name: document.getElementById("ruName").value.trim(),
-          active: document.getElementById("ruActive").value.trim(),
-          short: document.getElementById("ruShort").value.trim(),
-          usage: document.getElementById("ruUsage").value.trim(),
-          warning: document.getElementById("ruWarn").value.trim()
-        },
-        en: {
-          name: document.getElementById("enName").value.trim(),
-          active: document.getElementById("enActive").value.trim(),
-          short: document.getElementById("enShort").value.trim(),
-          usage: document.getElementById("enUsage").value.trim(),
-          warning: document.getElementById("enWarn").value.trim()
-        }
-      });
-      e.target.reset();
-      renderTable();
-    });
+  $("downloadBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(products,null,2)+"\n"],{type:"application/json"});const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="medicines.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);});
+  $("importBtn").addEventListener("click",()=>$("importFile").click());
+  $("importFile").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw new Error("JSON faylı məhsulların siyahısı olmalıdır.");products=data;render();say("Ehtiyat nüsxə yükləndi. Yoxlayıb yayımlayın.","success");}catch(error){say(`JSON oxunmadı: ${error.message}`,"error");}event.target.value="";});
 
-    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
-      const text = JSON.stringify(list, null, 2);
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("JSON mətni kopyalandı!");
-      } catch (err) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        alert("JSON mətni kopyalandı!");
-      }
-    });
-
-    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "medicines.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-
-    checkAuth();
-  </script>
+  loadProducts();
+})();
+</script>
 </body>
 </html>
