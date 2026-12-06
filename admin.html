@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 APTEK — Kataloq İdarəetmə (JSON)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-wrap { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+    .admin-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
+    label { font-size: 13px; font-weight: 600; display: grid; gap: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      <div>
+        <h1>D3 APTEK — Kataloq Redaktoru</h1>
+        <p style="color:var(--text-muted)">Dəyişiklikləri edin, hazır <code>medicines.json</code> faylını yükləyib GitHub-a atın.</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <a href="index.html" class="btn btn-secondary">← Sayta qayıt</a>
+        <button id="downloadJsonBtn" class="btn btn-primary">⬇️ medicines.json yüklə</button>
+      </div>
+    </div>
+
+    <!-- Mövcud dərmanların sürətli status/qiymət dəyişimi -->
+    <div class="admin-card">
+      <h3 style="margin-bottom:14px;">Mövcud dərmanlar (Sürətli status və qiymət dəyişimi)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Dərman (AZ)</th>
+              <th>Qiymət (AZN)</th>
+              <th>Status</th>
+              <th>Resept</th>
+              <th>Sil</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Yeni dərman əlavə et -->
+    <div class="admin-card">
+      <h3 style="margin-bottom:14px;">+ Yeni dərman əlavə et</h3>
+      <form id="addMedForm" style="display:grid;gap:14px;">
+        <div class="grid-3">
+          <label>Qiymət (AZN)<input type="text" id="fPrice" required placeholder="12.50" /></label>
+          <label>Kateqoriya
+            <select id="fCategory">
+              <option value="vitamins">Vitaminlər</option>
+              <option value="painkiller">Ağrıkəsicilər</option>
+              <option value="cold">Qrip və İnfeksiya</option>
+              <option value="kids">Uşaq üçün</option>
+              <option value="skincare">Dəriyə qulluq</option>
+            </select>
+          </label>
+          <label>Resept tələbi
+            <select id="fRx">
+              <option value="false">Reseptsiz</option>
+              <option value="true">Reseptli</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>Ad (AZ)<input type="text" id="azName" required /></label>
+          <label>Ad (RU)<input type="text" id="ruName" required /></label>
+          <label>Ad (EN)<input type="text" id="enName" required /></label>
+        </div>
+
+        <div class="grid-3">
+          <label>Aktiv maddə (AZ)<input type="text" id="azActive" required /></label>
+          <label>Aktiv maddə (RU)<input type="text" id="ruActive" required /></label>
+          <label>Aktiv maddə (EN)<input type="text" id="enActive" required /></label>
+        </div>
+
+        <div class="grid-3">
+          <label>Qısa təsvir (AZ)<textarea id="azShort" rows="2" required></textarea></label>
+          <label>Qısa təsvir (RU)<textarea id="ruShort" rows="2" required></textarea></label>
+          <label>Qısa təsvir (EN)<textarea id="enShort" rows="2" required></textarea></label>
+        </div>
+
+        <div class="grid-3">
+          <label>İstifadə qaydası (AZ)<input type="text" id="azUsage" required /></label>
+          <label>İstifadə qaydası (RU)<input type="text" id="ruUsage" required /></label>
+          <label>İstifadə qaydası (EN)<input type="text" id="enUsage" required /></label>
+        </div>
+
+        <div class="grid-3">
+          <label>Xəbərdarlıq (AZ)<input type="text" id="azWarn" required /></label>
+          <label>Xəbərdarlıq (RU)<input type="text" id="ruWarn" required /></label>
+          <label>Xəbərdarlıq (EN)<input type="text" id="enWarn" required /></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">+ Siyahıya əlavə et</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let list = [];
+
+    async function loadList() {
+      const res = await fetch("medicines.json?v=" + Date.now());
+      list = await res.json();
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = list.map((m, i) => `
+        <tr>
+          <td><strong>${m.az.name}</strong><br><small style="color:var(--text-muted)">${m.az.active}</small></td>
+          <td><input type="text" value="${m.price}" style="width:85px" onchange="list[${i}].price=this.value" /></td>
+          <td>
+            <select onchange="list[${i}].status=this.value">
+              <option value="in_stock" ${m.status==="in_stock"?"selected":""}>Stokda var</option>
+              <option value="low_stock" ${m.status==="low_stock"?"selected":""}>Az qalıb</option>
+              <option value="out_of_stock" ${m.status==="out_of_stock"?"selected":""}>Bitib</option>
+            </select>
+          </td>
+          <td>${m.prescription ? "Reseptli" : "Reseptsiz"}</td>
+          <td><button class="btn btn-secondary btn-sm" onclick="removeItem(${i})">Sil</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.removeItem = function(idx) {
+      list.splice(idx, 1);
+      renderTable();
+    };
+
+    document.getElementById("addMedForm").addEventListener("submit", e => {
+      e.preventDefault();
+      list.unshift({
+        id: "med-" + Date.now(),
+        price: document.getElementById("fPrice").value.trim(),
+        currency: "AZN",
+        status: "in_stock",
+        prescription: document.getElementById("fRx").value === "true",
+        category: document.getElementById("fCategory").value,
+        az: {
+          name: document.getElementById("azName").value.trim(),
+          active: document.getElementById("azActive").value.trim(),
+          short: document.getElementById("azShort").value.trim(),
+          usage: document.getElementById("azUsage").value.trim(),
+          warning: document.getElementById("azWarn").value.trim()
+        },
+        ru: {
+          name: document.getElementById("ruName").value.trim(),
+          active: document.getElementById("ruActive").value.trim(),
+          short: document.getElementById("ruShort").value.trim(),
+          usage: document.getElementById("ruUsage").value.trim(),
+          warning: document.getElementById("ruWarn").value.trim()
+        },
+        en: {
+          name: document.getElementById("enName").value.trim(),
+          active: document.getElementById("enActive").value.trim(),
+          short: document.getElementById("enShort").value.trim(),
+          usage: document.getElementById("enUsage").value.trim(),
+          warning: document.getElementById("enWarn").value.trim()
+        }
+      });
+      e.target.reset();
+      renderTable();
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "medicines.json";
+      a.click();
+    });
+
+    loadList();
+  </script>
+</body>
+</html>
