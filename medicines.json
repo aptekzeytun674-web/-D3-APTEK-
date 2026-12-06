@@ -1,0 +1,147 @@
+[
+  {
+    "id": "med-1",
+    "price": "14.80",
+    "currency": "AZN",
+    "status": "in_stock",
+    "prescription": false,
+    "category": "vitamins",
+    "az": {
+      "name": "Vitamin D3 2000 BV",
+      "active": "Xolekalsiferol (Vitamin D3)",
+      "short": "İmmunitet sistemi, sümük və diş sağlamlığı üçün gündəlik dəstək.",
+      "usage": "Böyüklər üçün gündə 1 kapsul yemək zamanı bol su ilə qəbul edilir.",
+      "warning": "Həkim məsləhəti olmadan gündəlik dozanı aşmayın."
+    },
+    "ru": {
+      "name": "Витамин D3 2000 МЕ",
+      "active": "Холекальциферол (Витамин D3)",
+      "short": "Ежедневная поддержка иммунной системы, здоровья костей и зубов.",
+      "usage": "Взрослым по 1 капсуле в день во время еды, запивая водой.",
+      "warning": "Не превышайте суточную дозу без консультации врача."
+    },
+    "en": {
+      "name": "Vitamin D3 2000 IU",
+      "active": "Cholecalciferol (Vitamin D3)",
+      "short": "Daily support for immune system, bone, and dental health.",
+      "usage": "Adults take 1 capsule daily with a meal and plenty of water.",
+      "warning": "Do not exceed the recommended daily dose without medical advice."
+    }
+  },
+  {
+    "id": "med-2",
+    "price": "4.20",
+    "currency": "AZN",
+    "status": "in_stock",
+    "prescription": false,
+    "category": "painkiller",
+    "az": {
+      "name": "Nurofen Ekspress 400 mq",
+      "active": "İbuprofen 400 mq",
+      "short": "Baş, diş, əzələ ağrıları və yüksək hərarətə qarşı sürətli təsir.",
+      "usage": "12 yaşdan yuxarı şəxslərə 1 kapsul (gündə maksimum 3 kapsul).",
+      "warning": "Mədə xorası və hamiləliyin III trimestrində əks-göstərişdir."
+    },
+    "ru": {
+      "name": "Нурофен Экспресс 400 мг",
+      "active": "Ибупрофен 400 мг",
+      "short": "Быстрое действие против головной, зубной, мышечной боли и жара.",
+      "usage": "Старше 12 лет по 1 капсуле (максимум 3 капсулы в сутки).",
+      "warning": "Противопоказан при язве желудка и в III триместре беременности."
+    },
+    "en": {
+      "name": "Nurofen Express 400 mg",
+      "active": "Ibuprofen 400 mg",
+      "short": "Fast relief for headache, toothache, muscle pain, and fever.",
+      "usage": "Ages 12+: 1 capsule (maximum 3 capsules within 24 hours).",
+      "warning": "Contraindicated in stomach ulcers and 3rd trimester of pregnancy."
+    }
+  },
+  {
+    "id": "med-3",
+    "price": "18.50",
+    "currency": "AZN",
+    "status": "low_stock",
+    "prescription": true,
+    "category": "cold",
+    "az": {
+      "name": "Augmentin 875/125 mq",
+      "active": "Amoksisillin + Klavulan turşusu",
+      "short": "Tənəffüs yolları və digər bakterial infeksiyalar üçün geniş spektrli antibiotik.",
+      "usage": "Yalnız həkimin təyin etdiyi sxem üzrə, adətən 12 saatdan bir 1 tablet.",
+      "warning": "Yalnız həkim resepti ilə buraxılır. Penisillin allergiyası olanlar istifadə etməməlidir."
+    },
+    "ru": {
+      "name": "Аугментин 875/125 мг",
+      "active": "Амоксициллин + Клавулановая кислота",
+      "short": "Антибиотик широкого спектра при бактериальных инфекциях дыхательных путей.",
+      "usage": "Строго по назначению врача, обычно по 1 таблетке каждые 12 часов.",
+      "warning": "Отпускается строго по рецепту врача. Противопоказан при аллергии на пенициллин."
+    },
+    "en": {
+      "name": "Augmentin 875/125 mg",
+      "active": "Amoxicillin + Clavulanic acid",
+      "short": "Broad-spectrum antibiotic for respiratory and bacterial infections.",
+      "usage": "Strictly as prescribed by a doctor, typically 1 tablet every 12 hours.",
+      "warning": "Prescription only. Do not use if allergic to penicillin."
+    }
+  },
+  {
+    "id": "med-4",
+    "price": "9.60",
+    "currency": "AZN",
+    "status": "in_stock",
+    "prescription": false,
+    "category": "kids",
+    "az": {
+      "name": "Akvalor Bebi Damcı 15 ml",
+      "active": "İzotonik dəniz suyu",
+      "short": "Körpələrdə ilk günlərdən burun boşluğunun yumşaq təmizlənməsi və nəmləndirilməsi.",
+      "usage": "Hər burun dəliyinə gündə 2-4 dəfə 1-2 damcı damızdırılır.",
+      "warning": "Yalnız yerli istifadə üçündür. Fərdi gigiyena qaydalarına əməl edin."
+    },
+    "ru": {
+      "name": "Аквалор Беби Капли 15 мл",
+      "active": "Изотоническая морская вода",
+      "short": "Мягкое очищение и увлажнение полости носа у малышей с первых дней жизни.",
+      "usage": "По 1–2 капли в каждый носовой ход 2–4 раза в день.",
+      "warning": "Только для местного применения. Соблюдайте правила гигиены."
+    },
+    "en": {
+      "name": "Aqualor Baby Drops 15 ml",
+      "active": "Isotonic sea water",
+      "short": "Gentle nasal cleansing and moisturizing for infants from day one.",
+      "usage": "1–2 drops into each nostril 2–4 times daily.",
+      "warning": "For topical nasal use only. Follow personal hygiene guidelines."
+    }
+  },
+  {
+    "id": "med-5",
+    "price": "24.00",
+    "currency": "AZN",
+    "status": "out_of_stock",
+    "prescription": false,
+    "category": "skincare",
+    "az": {
+      "name": "La Roche-Posay Cicaplast Baume B5+",
+      "active": "Pantenol 5% + Madekassosid",
+      "short": "Həssas və qıcıqlanmış dərini bərpa edən sakitləşdirici balzam.",
+      "usage": "Təmiz və quru dəriyə gündə 2 dəfə nazik qatla çəkilir.",
+      "warning": "Göz ətrafına vurmayın, zədələnmiş açıq yaralara tətbiq etməyin."
+    },
+    "ru": {
+      "name": "La Roche-Posay Cicaplast Baume B5+",
+      "active": "Пантенол 5% + Мадекассосид",
+      "short": "Восстанавливающий и успокаивающий бальзам для чувствительной кожи.",
+      "usage": "Наносить тонким слоем на чистую сухую кожу 2 раза в день.",
+      "warning": "Избегать области вокруг глаз, не наносить на открытые раны."
+    },
+    "en": {
+      "name": "La Roche-Posay Cicaplast Baume B5+",
+      "active": "Panthenol 5% + Madecassoside",
+      "short": "Soothing repairing balm for sensitive and irritated skin.", 
+      "usage": "Apply a thin layer to clean, dry skin twice daily.",
+      "warning": "Avoid eye contour area; do not apply to open wounds."
+    }
+  }
+]
