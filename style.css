@@ -439,6 +439,16 @@ body {
   font-size: 13px;
 }
 .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.admin-secret-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.admin-secret-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
 .disclaimer { margin-top: 8px; max-width: 680px; opacity: 0.85; }
 
 /* Modals */
