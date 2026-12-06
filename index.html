@@ -3,323 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>D3 APTEK — Şəfalı əllər</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>D3 APTEK — Kataloq İdarəetmə (JSON)</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-wrap { max-width: 980px; margin: 32px auto; padding: 0 20px; }
+    .admin-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
+    label { font-size: 13px; font-weight: 600; display: grid; gap: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    /* Login Lock Screen */
+    .lock-screen {
+      min-height: 85vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .lock-box {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+    .lock-error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 
-  <!-- Top Info Bar -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-info">
-        <span id="openStatusBadge" class="status-pill open">● 08:00 – 23:00</span>
-        <a href="https://maps.app.goo.gl/TCy75XrgBKgc1NbC6" target="_blank" rel="noopener" class="topbar-link" data-i18n="addressShort">
-          📍 Qara Qarayev 84 (HTC klinikasının yanı)
-        </a>
-      </div>
-      <div class="topbar-actions">
-        <a href="tel:+994993493977" class="topbar-phone">📞 +994 99 349-39-77</a>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" data-lang="az">AZ</button>
-          <button class="lang-btn" data-lang="ru">RU</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="brand">
-        <div class="brand-logo">D3</div>
-        <div>
-          <div class="brand-name">D3 APTEK</div>
-          <div class="brand-slogan" data-i18n="slogan">Şəfalı əllər</div>
-        </div>
-      </a>
-
-      <nav class="nav">
-        <a href="#catalog" data-i18n="navCatalog">Dərmanlar</a>
-        <a href="#services" data-i18n="navServices">Xidmətlər</a>
-        <a href="#contact" data-i18n="navContact">Ünvan və Əlaqə</a>
-      </nav>
-
-      <div class="header-cta">
-        <button class="btn btn-outline" id="openBasketBtn">
-          <span>🛍️</span>
-          <span data-i18n="selectedList">Seçilənlər</span>
-          <span class="badge-count" id="basketCount">0</span>
-        </button>
-        <button class="btn btn-primary" id="openRxModalBtn">
-          <span>📄</span>
-          <span data-i18n="sendRx">Resept göndər</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-tag" data-i18n="heroTag">✨ Hər gün 08:00 – 23:00 xidmətinizdəyik</div>
-        <h1 data-i18n="heroTitle">D3 APTEK — Sağlamlığınız üçün şəfalı əllər</h1>
-        <p data-i18n="heroSubtitle">
-          Orijinal dərman vasitələri, vitaminlər və uşaq məhsullarının aktual stok məlumatını yoxlayın, reseptinizi WhatsApp-la göndərin və peşəkar əczaçı məsləhəti alın.
-        </p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary btn-lg" id="heroRxBtn" data-i18n="sendRxWhatsApp">
-            📲 Resepti WhatsApp-la göndər
-          </button>
-          <a href="#catalog" class="btn btn-secondary btn-lg" data-i18n="browseCatalog">
-            Dərman kataloquna bax
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <strong>100%</strong>
-            <span data-i18n="statOriginal">Sertifikatlı məhsullar</span>
-          </div>
-          <div>
-            <strong>08:00–23:00</strong>
-            <span data-i18n="statHours">Həftənin 7 günü</span>
-          </div>
-          <div>
-            <strong>~5 dəq</strong>
-            <span data-i18n="statFast">WhatsApp cavab müddəti</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="hero-card-header">
-          <span class="pulse-dot"></span>
-          <span data-i18n="quickRxTitle">Sürətli Resept və Məsləhət</span>
-        </div>
-        <p class="hero-card-desc" data-i18n="quickRxDesc">
-          Həkim reseptinin şəklini çəkin və bizə göndərin — əczaçımız dərmanların mövcudluğunu və qiymətini dərhal bildirsin.
-        </p>
-        <ul class="hero-checklist">
-          <li data-i18n="check1">✔ Dəqiq stok və qiymət məlumatı</li>
-          <li data-i18n="check2">✔ Lazım olduqda eyni tərkibli alternativ təklifi</li>
-          <li data-i18n="check3">✔ Qara Qarayev 84 (HTC klinikasının yanı)</li>
-        </ul>
-        <a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full">
-          💬 WhatsApp: +994 99 349-39-77
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Catalog Section -->
-  <section id="catalog" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 data-i18n="catalogTitle">Dərman Kataloqu</h2>
-          <p data-i18n="catalogSub">Ad və ya aktiv maddəyə görə axtarın, aktual mövcudluq durumunu izləyin</p>
-        </div>
-        <label class="toggle-stock">
-          <input type="checkbox" id="onlyInStock" />
-          <span data-i18n="onlyAvailable">Yalnız stokda olanlar</span>
-        </label>
-      </div>
-
-      <!-- Search & Category Filters -->
-      <div class="controls-bar">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Dərman adı və ya aktiv maddə..." />
-          <button id="clearSearch" class="clear-btn" aria-label="Clear">✕</button>
-        </div>
-
-        <div class="categories" id="categoryTabs">
-          <button class="cat-btn active" data-cat="all" data-i18n="catAll">Hamısı</button>
-          <button class="cat-btn" data-cat="vitamins" data-i18n="catVitamins">Vitaminlər</button>
-          <button class="cat-btn" data-cat="painkiller" data-i18n="catPainkiller">Ağrıkəsicilər</button>
-          <button class="cat-btn" data-cat="cold" data-i18n="catCold">Qrip və İnfeksiya</button>
-          <button class="cat-btn" data-cat="kids" data-i18n="catKids">Uşaq üçün</button>
-          <button class="cat-btn" data-cat="skincare" data-i18n="catSkincare">Dəriyə qulluq</button>
-        </div>
-      </div>
-
-      <!-- Medicine Grid -->
-      <div id="medicineGrid" class="med-grid"></div>
-      <div id="emptyState" class="empty-state hidden">
-        <p data-i18n="noResults">Axtarışınıza uyğun dərman tapılmadı. WhatsApp ilə əczaçımızdan soruşa bilərsiniz.</p>
-        <a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="askPharmacist">
-          Əczaçıdan soruş
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services / Advantages -->
-  <section id="services" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 data-i18n="servicesTitle">Niyə D3 APTEK?</h2>
-          <p data-i18n="servicesSub">Hər bir müştəriyə qayğı və peşəkar yanaşma</p>
-        </div>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
-          <h3 data-i18n="feat1Title">Zəmanətli Keyfiyyət</h3>
-          <p data-i18n="feat1Desc">Bütün preparatlar rəsmi distribyutorlardan alınır və temperatur rejiminə tam uyğun saxlanılır.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">👨‍⚕️</div>
-          <h3 data-i18n="feat2Title">Peşəkar Əczaçı Dəstəyi</h3>
-          <p data-i18n="feat2Desc">Dərmanların qəbul qaydası, uyğunluğu və əks-göstərişləri barədə ətraflı izah alırsınız.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📲</div>
-          <h3 data-i18n="feat3Title">Onlayn Resept Yoxlanışı</h3>
-          <p data-i18n="feat3Desc">Aptekə gəlməzdən əvvəl reseptinizi göndərin, dərmanlarınızı sizin üçün hazırlayaq.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="container contact-grid">
-      <div class="contact-card">
-        <div class="brand-slogan" data-i18n="slogan">Şəfalı əllər</div>
-        <h2>D3 APTEK</h2>
-        <div class="contact-list">
-          <div class="contact-item">
-            <span>📍</span>
-            <div>
-              <strong data-i18n="lblAddress">Ünvan</strong>
-              <p data-i18n="fullAddress">Qara Qarayev 84 (HTC klinikasının yanı), Bakı</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span>🕒</span>
-            <div>
-              <strong data-i18n="lblHours">İş saatları</strong>
-              <p data-i18n="fullHours">Hər gün: 08:00 – 23:00</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span>📞</span>
-            <div>
-              <strong data-i18n="lblPhone">Telefon & WhatsApp</strong>
-              <p><a href="tel:+994993493977">+994 99 349-39-77</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="contact-buttons">
-          <a href="https://maps.app.goo.gl/TCy75XrgBKgc1NbC6" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="openMap">
-            🗺️ Xəritədə aç (Google Maps)
-          </a>
-          <a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="writeWhatsApp">
-            💬 WhatsApp yaz
-          </a>
-        </div>
-      </div>
-
-      <div class="map-box">
-        <iframe
-          title="D3 APTEK Location"
-          src="https://maps.google.com/maps?q=Qara%20Qarayev%2084%20Baku&t=&z=16&ie=UTF8&iwloc=&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
+  <!-- Şifrə Giriş Pəncərəsi -->
+  <div id="lockScreen" class="lock-screen">
+    <form id="loginForm" class="lock-box">
       <div>
-        <strong>D3 APTEK — <span data-i18n="slogan">Şəfalı əllər</span></strong>
-        <p class="disclaimer" data-i18n="disclaimer">
-          Saytdakı məlumatlar tanışlıq xarakteri daşıyır. Dərman vasitələrini qəbul etməzdən əvvəl həkim və ya əczaçı ilə məsləhətləşin.
+        <div class="brand-slogan">D3 APTEK — Şəfalı əllər</div>
+        <h2 style="margin-top:4px;">Admin Girişi</h2>
+        <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">
+          Kataloqu idarə etmək üçün giriş kodunu daxil edin.
         </p>
       </div>
-      <div class="footer-meta">
-        <a href="admin.html" class="admin-secret-link" title="Kataloq idarəetməsi">© 2026 D3 APTEK</a>
-      </div>
-    </div>
-  </footer>
 
-  <!-- Medicine Detail Modal -->
-  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close="detailModal"></div>
-    <div class="modal-box">
-      <button class="modal-close" data-close="detailModal">✕</button>
-      <div id="detailContent"></div>
-    </div>
+      <label>
+        <span>Giriş kodu</span>
+        <input type="password" id="passInput" required placeholder="Kodunuzu yazın..." autocomplete="current-password" />
+      </label>
+
+      <div id="lockError" class="lock-error hidden">Kod yanlışdır. Yenidən cəhd edin.</div>
+
+      <button type="submit" class="btn btn-primary btn-full">Daxil ol</button>
+      <a href="index.html" class="btn btn-secondary btn-full">← Əsas sayta qayıt</a>
+    </form>
   </div>
 
-  <!-- Send Prescription Modal -->
-  <div id="rxModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close="rxModal"></div>
-    <div class="modal-box">
-      <button class="modal-close" data-close="rxModal">✕</button>
-      <h3 data-i18n="rxModalTitle">📄 Resepti WhatsApp ilə göndər</h3>
-      <p class="modal-sub" data-i18n="rxModalDesc">
-        Məlumatları doldurun və reseptin şəklini seçin. WhatsApp açıldıqda seçdiyiniz şəkli çata əlavə etməyiniz kifayətdir.
-      </p>
+  <!-- Əsas Admin Paneli (Şifrə doğru olduqda görünür) -->
+  <div id="adminApp" class="admin-wrap hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      <div>
+        <h1>D3 APTEK — Kataloq Redaktoru</h1>
+        <p style="color:var(--text-muted)">Dəyişiklikləri edin, <code>medicines.json</code> faylını yükləyin və ya JSON-u kopyalayın.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-secondary">← Sayta qayıt</a>
+        <button id="copyJsonBtn" class="btn btn-outline">📋 JSON-u kopyala</button>
+        <button id="downloadJsonBtn" class="btn btn-primary">⬇️ medicines.json yüklə</button>
+        <button id="logoutBtn" class="btn btn-secondary">Çıxış</button>
+      </div>
+    </div>
 
-      <form id="rxForm" class="rx-form">
-        <label>
-          <span data-i18n="lblYourName">Adınız</span>
-          <input type="text" id="rxName" required placeholder="Məs: Elvin Məmmədov" />
-        </label>
+    <!-- Mövcud dərmanların sürətli status/qiymət dəyişimi -->
+    <div class="admin-card">
+      <div class="admin-toolbar">
+        <h3>Mövcud dərmanlar (<span id="medCount">0</span>)</h3>
+        <input type="text" id="adminSearch" placeholder="Dərman adına görə axtar..." style="max-width:260px;" />
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Dərman (AZ)</th>
+              <th>Qiymət (AZN)</th>
+              <th>Status</th>
+              <th>Resept</th>
+              <th>Sil</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
 
-        <label>
-          <span data-i18n="lblYourPhone">Əlaqə nömrəniz</span>
-          <input type="tel" id="rxPhone" placeholder="+994 50 000-00-00" />
-        </label>
-
-        <label>
-          <span data-i18n="lblRxPhoto">Reseptin şəkli (önizləmə üçün)</span>
-          <input type="file" id="rxFile" accept="image/*" />
-        </label>
-
-        <div id="rxPreviewWrap" class="rx-preview hidden">
-          <img id="rxPreviewImg" alt="Resept önizləmə" />
-          <small data-i18n="rxAttachHint">⚠️ WhatsApp pəncərəsi açıldıqda 📎 (şəkil) düyməsi ilə bu fotonu göndərin.</small>
+    <!-- Yeni dərman əlavə et -->
+    <div class="admin-card">
+      <h3 style="margin-bottom:14px;">+ Yeni dərman əlavə et</h3>
+      <form id="addMedForm" style="display:grid;gap:14px;">
+        <div class="grid-3">
+          <label>Qiymət (AZN)<input type="text" id="fPrice" required placeholder="12.50" /></label>
+          <label>Kateqoriya
+            <select id="fCategory">
+              <option value="vitamins">Vitaminlər</option>
+              <option value="painkiller">Ağrıkəsicilər</option>
+              <option value="cold">Qrip və İnfeksiya</option>
+              <option value="kids">Uşaq üçün</option>
+              <option value="skincare">Dəriyə qulluq</option>
+            </select>
+          </label>
+          <label>Resept tələbi
+            <select id="fRx">
+              <option value="false">Reseptsiz</option>
+              <option value="true">Reseptli</option>
+            </select>
+          </label>
         </div>
 
-        <label>
-          <span data-i18n="lblNote">Əlavə qeydiniz</span>
-          <textarea id="rxNote" rows="3" placeholder="Məs: Bu dərmanların qiymətini və mövcudluğunu bilmək istəyirəm..."></textarea>
-        </label>
+        <div class="grid-3">
+          <label>Ad (AZ)<input type="text" id="azName" required /></label>
+          <label>Ad (RU)<input type="text" id="ruName" required /></label>
+          <label>Ad (EN)<input type="text" id="enName" required /></label>
+        </div>
 
-        <button type="submit" class="btn btn-whatsapp btn-full btn-lg" data-i18n="btnSendWa">
-          📲 WhatsApp-a keç və göndər
-        </button>
+        <div class="grid-3">
+          <label>Aktiv maddə (AZ)<input type="text" id="azActive" required /></label>
+          <label>Aktiv maddə (RU)<input type="text" id="ruActive" required /></label>
+          <label>Aktiv maddə (EN)<input type="text" id="enActive" required /></label>
+        </div>
+
+        <div class="grid-3">
+          <label>Qısa təsvir (AZ)<textarea id="azShort" rows="2" required></textarea></label>
+          <label>Qısa təsvir (RU)<textarea id="ruShort" rows="2" required></textarea></label>
+          <label>Qısa təsvir (EN)<textarea id="enShort" rows="2" required></textarea></label>
+        </div>
+
+        <div class="grid-3">
+          <label>İstifadə qaydası (AZ)<input type="text" id="azUsage" required /></label>
+          <label>İstifadə qaydası (RU)<input type="text" id="ruUsage" required /></label>
+          <label>İstifadə qaydası (EN)<input type="text" id="enUsage" required /></label>
+        </div>
+
+        <div class="grid-3">
+          <label>Xəbərdarlıq (AZ)<input type="text" id="azWarn" required /></label>
+          <label>Xəbərdarlıq (RU)<input type="text" id="ruWarn" required /></label>
+          <label>Xəbərdarlıq (EN)<input type="text" id="enWarn" required /></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">+ Siyahıya əlavə et</button>
       </form>
     </div>
   </div>
 
-  <!-- Selected List / Basket Modal -->
-  <div id="basketModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close="basketModal"></div>
-    <div class="modal-box">
-      <button class="modal-close" data-close="basketModal">✕</button>
-      <h3 data-i18n="basketTitle">🛍️ Seçilmiş dərmanlar</h3>
-      <div id="basketItems" class="basket-list"></div>
-      <div id="basketFooter" class="basket-footer"></div>
-    </div>
-  </div>
+  <script>
+    // Öz şifrənizi aşağıdakı dırnaqların arasına yazın:
+    const ADMIN_PASS = "d3aptek2026";
+    const AUTH_KEY = "d3_admin_auth";
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/994993493977" target="_blank" rel="noopener" class="float-wa" aria-label="WhatsApp">
-    💬
-  </a>
+    let list = [];
+    let filterText = "";
+    let dataLoaded = false;
 
-  <script src="app.js"></script>
+    function checkAuth() {
+      const authed = sessionStorage.getItem(AUTH_KEY) === "1";
+      document.getElementById("lockScreen").classList.toggle("hidden", authed);
+      document.getElementById("adminApp").classList.toggle("hidden", !authed);
+      if (authed && !dataLoaded) {
+        loadList();
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const entered = document.getElementById("passInput").value;
+      const errEl = document.getElementById("lockError");
+      if (entered === ADMIN_PASS) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        errEl.classList.add("hidden");
+        document.getElementById("passInput").value = "";
+        checkAuth();
+      } else {
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      checkAuth();
+    });
+
+    async function loadList() {
+      dataLoaded = true;
+      const res = await fetch("medicines.json?v=" + Date.now());
+      list = await res.json();
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("adminTableBody");
+      document.getElementById("medCount").textContent = list.length;
+      const q = filterText.toLowerCase().trim();
+
+      const rows = list
+        .map((m, i) => ({ m, i }))
+        .filter(({ m }) => !q || m.az.name.toLowerCase().includes(q) || m.az.active.toLowerCase().includes(q));
+
+      tbody.innerHTML = rows.map(({ m, i }) => `
+        <tr>
+          <td><strong>${m.az.name}</strong><br><small style="color:var(--text-muted)">${m.az.active}</small></td>
+          <td><input type="text" value="${m.price}" style="width:85px" oninput="list[${i}].price=this.value" /></td>
+          <td>
+            <select onchange="list[${i}].status=this.value">
+              <option value="in_stock" ${m.status==="in_stock"?"selected":""}>Stokda var</option>
+              <option value="low_stock" ${m.status==="low_stock"?"selected":""}>Az qalıb</option>
+              <option value="out_of_stock" ${m.status==="out_of_stock"?"selected":""}>Bitib</option>
+            </select>
+          </td>
+          <td>${m.prescription ? "Reseptli" : "Reseptsiz"}</td>
+          <td><button class="btn btn-secondary btn-sm" onclick="removeItem(${i})">Sil</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.removeItem = function(idx) {
+      list.splice(idx, 1);
+      renderTable();
+    };
+
+    document.getElementById("adminSearch").addEventListener("input", e => {
+      filterText = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById("addMedForm").addEventListener("submit", e => {
+      e.preventDefault();
+      list.unshift({
+        id: "med-" + Date.now(),
+        price: document.getElementById("fPrice").value.trim(),
+        currency: "AZN",
+        status: "in_stock",
+        prescription: document.getElementById("fRx").value === "true",
+        category: document.getElementById("fCategory").value,
+        az: {
+          name: document.getElementById("azName").value.trim(),
+          active: document.getElementById("azActive").value.trim(),
+          short: document.getElementById("azShort").value.trim(),
+          usage: document.getElementById("azUsage").value.trim(),
+          warning: document.getElementById("azWarn").value.trim()
+        },
+        ru: {
+          name: document.getElementById("ruName").value.trim(),
+          active: document.getElementById("ruActive").value.trim(),
+          short: document.getElementById("ruShort").value.trim(),
+          usage: document.getElementById("ruUsage").value.trim(),
+          warning: document.getElementById("ruWarn").value.trim()
+        },
+        en: {
+          name: document.getElementById("enName").value.trim(),
+          active: document.getElementById("enActive").value.trim(),
+          short: document.getElementById("enShort").value.trim(),
+          usage: document.getElementById("enUsage").value.trim(),
+          warning: document.getElementById("enWarn").value.trim()
+        }
+      });
+      e.target.reset();
+      renderTable();
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(JSON.stringify(list, null, 2));
+      alert("JSON mətni kopyalandı!");
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "medicines.json";
+      a.click();
+    });
+
+    checkAuth();
+  </script>
 </body>
 </html>
