@@ -1,19 +1,19 @@
 # D3 APTEK
 
-Static multilingual pharmacy catalog and Progressive Web App (PWA).
+Static multilingual pharmacy catalogue and installable Progressive Web App.
 
-## Run locally
+## Run and publish
 
-Serve the repository over HTTP (for example, with the VS Code Live Server extension) or publish it with GitHub Pages. Service workers and PWA installation do not work reliably when opening `index.html` directly as a `file://` URL.
+Serve the repository over HTTP or publish it with GitHub Pages. Service workers and PWA installation do not work reliably from a `file://` URL. GitHub Pages deployment may take a few minutes after a commit.
 
-## Catalog maintenance
+## Safely edit and publish the catalogue
 
-The catalog is stored in `medicines.json`. The `admin.html` page can edit a browser-side copy and export a replacement JSON file; it does **not** save changes to GitHub or update the live catalog automatically. Review the exported JSON and commit it to the repository to publish changes.
+1. Open `admin.html`, create/edit/delete products, then download `medicines.json`.
+2. In GitHub, open **Actions → Publish medicine catalogue → Run workflow** and paste the downloaded JSON. The workflow validates its structure and commits with the repository-scoped `GITHUB_TOKEN` permission.
+3. Only collaborators with permission to run Actions can publish. Never put a PAT or other GitHub credential in frontend code.
 
-## Important security limitation
+The admin page is static and is **not an authenticated private application**. Anyone can view it and edit a local draft in their own browser, but that does not change the live catalogue. Publishing requires GitHub account access. For private admin data or customer records, use server-side authentication and authorization. Never store prescriptions on this static site.
 
-This is a static, browser-only site. The password in `admin.html` is included in client-side source code and can be viewed or bypassed; `sessionStorage` is not authentication. Do not treat the admin page as protected and do not enter sensitive information there. Real access control and persistent catalog editing require a server-side/API implementation with authentication and authorization. A hidden admin link is not a security control.
+## Content and privacy
 
-## Pharmacy content
-
-Keep medicine names, prices, stock status, prescription classification, usage details, warnings, and translations current and have clinical information reviewed by a qualified pharmacist. Catalog content is informational only and must not replace professional medical advice. Confirm applicable local rules before publishing medicine listings or accepting prescription images.
+Review product names, prices, stock, prescription status, translations, images, and medical fields before publishing. Workflow validation checks structure, not medical accuracy. A qualified pharmacist must review usage and warning fields. The website is not a substitute for professional advice. Prescription photos are only previewed in the browser; users must attach them to WhatsApp themselves. No third-party analytics are enabled.
