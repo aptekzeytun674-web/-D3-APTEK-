@@ -7,8 +7,9 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     .hidden { display: none !important; }
-    .admin-wrap { max-width: 980px; margin: 32px auto; padding: 0 20px; }
+    .admin-wrap { max-width: 1040px; margin: 32px auto; padding: 0 20px; }
     .admin-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
     label { font-size: 13px; font-weight: 600; display: grid; gap: 5px; }
@@ -42,7 +43,7 @@
       font-size: 13px;
       font-weight: 600;
     }
-    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -97,9 +98,9 @@
           <thead>
             <tr>
               <th>Dərman (AZ)</th>
+              <th>Şəkil linki (URL və ya images/ad.jpg)</th>
               <th>Qiymət (AZN)</th>
               <th>Status</th>
-              <th>Resept</th>
               <th>Sil</th>
             </tr>
           </thead>
@@ -111,23 +112,26 @@
     <div class="admin-card">
       <h3 style="margin-bottom:14px;">+ Yeni dərman əlavə et</h3>
       <form id="addMedForm" style="display:grid;gap:14px;">
-        <div class="grid-3">
-          <label>Qiymət (AZN)<input type="text" id="fPrice" required placeholder="12.50" /></label>
-          <label>Kateqoriya
-            <select id="fCategory">
-              <option value="vitamins">Vitaminlər</option>
-              <option value="painkiller">Ağrıkəsicilər</option>
-              <option value="cold">Qrip və İnfeksiya</option>
-              <option value="kids">Uşaq üçün</option>
-              <option value="skincare">Dəriyə qulluq</option>
-            </select>
-          </label>
-          <label>Resept tələbi
-            <select id="fRx">
-              <option value="false">Reseptsiz</option>
-              <option value="true">Reseptli</option>
-            </select>
-          </label>
+        <div class="grid-2">
+          <label>Şəkil linki (isteğe bağlı)<input type="text" id="fImage" placeholder="https://... və ya images/d3.jpg" /></label>
+          <div class="grid-3">
+            <label>Qiymət (AZN)<input type="text" id="fPrice" required placeholder="12.50" /></label>
+            <label>Kateqoriya
+              <select id="fCategory">
+                <option value="vitamins">Vitaminlər</option>
+                <option value="painkiller">Ağrıkəsicilər</option>
+                <option value="cold">Qrip və İnfeksiya</option>
+                <option value="kids">Uşaq üçün</option>
+                <option value="skincare">Dəriyə qulluq</option>
+              </select>
+            </label>
+            <label>Resept tələbi
+              <select id="fRx">
+                <option value="false">Reseptsiz</option>
+                <option value="true">Reseptli</option>
+              </select>
+            </label>
+          </div>
         </div>
 
         <div class="grid-3">
@@ -236,7 +240,8 @@
       tbody.innerHTML = rows.map(({ m, i }) => `
         <tr>
           <td><strong>${m.az && m.az.name ? m.az.name : ""}</strong><br><small style="color:var(--text-muted)">${m.az && m.az.active ? m.az.active : ""}</small></td>
-          <td><input type="text" value="${m.price || ""}" style="width:85px" oninput="updatePrice(${i}, this.value)" /></td>
+          <td><input type="text" value="${m.image || ""}" placeholder="https://..." style="min-width:170px" oninput="updateImage(${i}, this.value)" /></td>
+          <td><input type="text" value="${m.price || ""}" style="width:80px" oninput="updatePrice(${i}, this.value)" /></td>
           <td>
             <select onchange="updateStatus(${i}, this.value)">
               <option value="in_stock" ${m.status === "in_stock" ? "selected" : ""}>Stokda var</option>
@@ -244,20 +249,20 @@
               <option value="out_of_stock" ${m.status === "out_of_stock" ? "selected" : ""}>Bitib</option>
             </select>
           </td>
-          <td>${m.prescription ? "Reseptli" : "Reseptsiz"}</td>
           <td><button type="button" class="btn btn-secondary btn-sm" onclick="removeItem(${i})">Sil</button></td>
         </tr>
       `).join("");
     }
 
+    window.updateImage = function(idx, val) {
+      if (list[idx]) list[idx].image = val.trim();
+    };
     window.updatePrice = function(idx, val) {
       if (list[idx]) list[idx].price = val;
     };
-
     window.updateStatus = function(idx, val) {
       if (list[idx]) list[idx].status = val;
     };
-
     window.removeItem = function(idx) {
       if (idx < 0 || idx >= list.length) return;
       list.splice(idx, 1);
@@ -278,6 +283,7 @@
         status: "in_stock",
         prescription: document.getElementById("fRx").value === "true",
         category: document.getElementById("fCategory").value,
+        image: document.getElementById("fImage").value.trim(),
         az: {
           name: document.getElementById("azName").value.trim(),
           active: document.getElementById("azActive").value.trim(),
