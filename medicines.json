@@ -6,7 +6,7 @@
     "status": "in_stock",
     "prescription": false,
     "category": "vitamins",
-    "image": "",
+    "image": "https://instasize.com/api/image/0d9b6fd4c46fb7cc67b2d038ef88b42b8c0d56965aaf33553a9df6509edd0245.jpeg",
     "az": {
       "name": "Vitamin D3 2000 BV",
       "active": "Xolekalsiferol (Vitamin D3)",
