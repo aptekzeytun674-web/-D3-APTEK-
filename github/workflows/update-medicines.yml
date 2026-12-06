@@ -1,45 +1,67 @@
-name: Update medicines.json
+name: Publish medicine catalogue
 
 on:
   workflow_dispatch:
     inputs:
       medicines_json:
-        description: "Updated medicines JSON string"
+        description: "Paste the complete contents of the downloaded medicines.json file"
         required: true
         type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: publish-medicine-catalogue
+  cancel-in-progress: false
+
 jobs:
-  update:
+  validate-and-publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GH_PAT }}
+          ref: main
 
-      - name: Write medicines.json
-        run: |
-          node -e '
-            const fs = require("fs");
-            const raw = process.env.MEDS_JSON;
-            const parsed = JSON.parse(raw);
-            if (!Array.isArray(parsed)) throw new Error("JSON must be an array");
-            fs.writeFileSync("medicines.json", JSON.stringify(parsed, null, 2) + "\n", "utf8");
-          '
+      - name: Validate catalogue and update file
         env:
           MEDS_JSON: ${{ inputs.medicines_json }}
-
-      - name: Commit and push changes
         run: |
-          git config user.name "d3-aptek-bot"
-          git config user.email "bot@users.noreply.github.com"
+          node <<'NODE'
+          const fs = require('node:fs');
+          const products = JSON.parse(process.env.MEDS_JSON || 'null');
+          const statuses = new Set(['in_stock', 'low_stock', 'out_of_stock']);
+          const categories = new Set(['vitamins', 'painkiller', 'cold', 'kids', 'skincare']);
+          if (!Array.isArray(products)) throw new Error('Catalogue must be a JSON array');
+          const ids = new Set();
+          for (const [index, product] of products.entries()) {
+            if (!product || typeof product !== 'object' || typeof product.id !== 'string' || !product.id.trim()) throw new Error(`Product ${index + 1} has no valid id`);
+            if (ids.has(product.id)) throw new Error(`Duplicate product id: ${product.id}`);
+            ids.add(product.id);
+            if (!Number.isFinite(Number(product.price)) || Number(product.price) < 0) throw new Error(`Invalid price for ${product.id}`);
+            if (!statuses.has(product.status) || !categories.has(product.category)) throw new Error(`Invalid stock status/category for ${product.id}`);
+            if (typeof product.prescription !== 'boolean') throw new Error(`Invalid prescription value for ${product.id}`);
+            for (const lang of ['az', 'ru', 'en']) {
+              if (!product[lang] || typeof product[lang].name !== 'string' || !product[lang].name.trim()) throw new Error(`${product.id} requires ${lang} name`);
+              for (const field of ['active', 'short', 'usage', 'warning']) if (product[lang][field] !== undefined && typeof product[lang][field] !== 'string') throw new Error(`${product.id}: invalid ${lang}.${field}`);
+            }
+            if (product.image && (typeof product.image !== 'string' || !/^https:\/\//i.test(product.image))) throw new Error(`Image for ${product.id} must use HTTPS`);
+          }
+          fs.writeFileSync('medicines.json', JSON.stringify(products, null, 2) + '\n', 'utf8');
+          NODE
+
+      - name: Validate written JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('medicines.json','utf8')); console.log('medicines.json valid')"
+
+      - name: Commit and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add medicines.json
-          if git diff --staged --quiet; then
-            echo "No changes in medicines.json"
+          if git diff --cached --quiet; then
+            echo "No catalogue changes"
             exit 0
           fi
-          git commit -m "Update medicines.json from admin panel"
+          git commit -m "Update medicine catalogue"
           git push
