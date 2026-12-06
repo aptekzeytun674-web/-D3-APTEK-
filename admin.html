@@ -69,7 +69,7 @@
         <button type="submit" class="btn btn-primary btn-full">Daxil ol</button>
       </form>
 
-      <button type="button" class="btn btn-secondary btn-full exit-btn">← Əsas sayta qayıt</button>
+      <a href="index.html" class="btn btn-secondary btn-full">← Əsas sayta qayıt</a>
     </div>
   </div>
 
@@ -83,7 +83,7 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button type="button" id="copyJsonBtn" class="btn btn-outline">📋 JSON-u kopyala</button>
         <button type="button" id="downloadJsonBtn" class="btn btn-primary">⬇️ medicines.json yüklə</button>
-        <button type="button" class="btn btn-secondary exit-btn">← Əsas sayta çıx</button>
+        <a href="index.html" onclick="sessionStorage.removeItem('d3_admin_auth')" class="btn btn-secondary">← Əsas sayta çıx</a>
       </div>
     </div>
 
@@ -166,7 +166,7 @@
 
     <div class="admin-card admin-bottom-actions">
       <span style="color:var(--text-muted);font-size:14px;">İşi bitirdikdən sonra əsas sayta qayıda bilərsiniz.</span>
-      <button type="button" class="btn btn-secondary exit-btn">← Əsas sayta çıx</button>
+      <a href="index.html" onclick="sessionStorage.removeItem('d3_admin_auth')" class="btn btn-secondary">← Əsas sayta çıx</a>
     </div>
   </div>
 
@@ -177,16 +177,6 @@
     let list = [];
     let filterText = "";
     let dataLoaded = false;
-
-    function goHome() {
-      sessionStorage.removeItem(AUTH_KEY);
-      const base = window.location.href.replace(/admin\.html.*$/i, "index.html");
-      window.location.assign(base);
-    }
-
-    document.querySelectorAll(".exit-btn").forEach(btn => {
-      btn.addEventListener("click", goHome);
-    });
 
     function checkAuth() {
       const authed = sessionStorage.getItem(AUTH_KEY) === "1";
