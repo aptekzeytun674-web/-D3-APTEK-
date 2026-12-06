@@ -129,17 +129,17 @@ body {
 .brand-name { font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
 .brand-slogan { font-size: 12px; color: var(--primary); font-weight: 600; }
 
-.nav { display: flex; gap: 24px; }
+.nav { display: flex; gap: 20px; }
 .nav a {
   text-decoration: none;
   color: var(--text-muted);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
   transition: color 0.2s;
 }
 .nav a:hover { color: var(--primary); }
 
-.header-cta { display: flex; gap: 10px; align-items: center; }
+.header-cta { display: flex; gap: 8px; align-items: center; }
 
 /* Buttons */
 .btn {
@@ -149,7 +149,7 @@ body {
   gap: 8px;
   border: none;
   border-radius: 12px;
-  padding: 10px 16px;
+  padding: 10px 15px;
   font-family: inherit;
   font-weight: 600;
   font-size: 14px;
@@ -260,7 +260,7 @@ body {
 .hero-checklist { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; font-size: 14px; font-weight: 500; }
 
 /* Sections */
-.section { padding: 56px 0; }
+.section { padding: 52px 0; }
 .section-alt { background: var(--surface-alt); }
 .section-head {
   display: flex;
@@ -335,7 +335,7 @@ body {
   border-color: var(--primary);
 }
 
-/* Medicine Grid */
+/* Medicine Grid & Images */
 .med-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -345,11 +345,11 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.03);
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -357,6 +357,48 @@ body {
   transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
+.med-img-wrap {
+  width: 100%;
+  height: 165px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.med-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+.med-img-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  opacity: 0.7;
+  font-size: 34px;
+}
+.med-img-placeholder span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.detail-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  margin: 12px 0;
+}
+
 .med-badges { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .pill {
   font-size: 12px;
@@ -385,6 +427,57 @@ body {
 .med-price { font-size: 19px; font-weight: 800; color: var(--text); }
 .med-actions { display: flex; gap: 6px; }
 .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+
+/* App Banner */
+.app-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #e4f4ee 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+.app-banner h2 { font-size: 28px; margin-bottom: 10px; }
+.app-banner p { color: var(--text-muted); max-width: 580px; margin-bottom: 20px; }
+.app-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.app-mockup { display: grid; place-items: center; }
+.phone-frame {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 24px;
+  padding: 24px 28px;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 14px 30px rgba(13, 92, 70, 0.14);
+}
+.phone-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 6px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 800;
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+}
+.phone-frame span { font-size: 13px; color: var(--primary); font-weight: 600; }
+.phone-frame small { font-size: 12px; color: var(--ok); font-weight: 700; margin-top: 4px; }
+
+.install-steps { display: grid; gap: 12px; }
+.install-step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+}
+.install-step p { margin-top: 4px; color: var(--text-muted); }
 
 /* Features & Contact */
 .features-grid {
@@ -552,7 +645,7 @@ body {
   z-index: 40;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .nav { display: none; }
-  .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .contact-grid, .app-banner { grid-template-columns: 1fr; }
 }
