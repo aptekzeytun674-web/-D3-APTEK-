@@ -6,6 +6,7 @@
     "status": "in_stock",
     "prescription": false,
     "category": "vitamins",
+    "image": "",
     "az": {
       "name": "Vitamin D3 2000 BV",
       "active": "Xolekalsiferol (Vitamin D3)",
@@ -35,6 +36,7 @@
     "status": "in_stock",
     "prescription": false,
     "category": "painkiller",
+    "image": "",
     "az": {
       "name": "Nurofen Ekspress 400 mq",
       "active": "İbuprofen 400 mq",
@@ -64,6 +66,7 @@
     "status": "low_stock",
     "prescription": true,
     "category": "cold",
+    "image": "",
     "az": {
       "name": "Augmentin 875/125 mq",
       "active": "Amoksisillin + Klavulan turşusu",
@@ -93,6 +96,7 @@
     "status": "in_stock",
     "prescription": false,
     "category": "kids",
+    "image": "",
     "az": {
       "name": "Akvalor Bebi Damcı 15 ml",
       "active": "İzotonik dəniz suyu",
@@ -122,6 +126,7 @@
     "status": "out_of_stock",
     "prescription": false,
     "category": "skincare",
+    "image": "",
     "az": {
       "name": "La Roche-Posay Cicaplast Baume B5+",
       "active": "Pantenol 5% + Madekassosid",
@@ -139,7 +144,7 @@
     "en": {
       "name": "La Roche-Posay Cicaplast Baume B5+",
       "active": "Panthenol 5% + Madecassoside",
-      "short": "Soothing repairing balm for sensitive and irritated skin.", 
+      "short": "Soothing repairing balm for sensitive and irritated skin.",
       "usage": "Apply a thin layer to clean, dry skin twice daily.",
       "warning": "Avoid eye contour area; do not apply to open wounds."
     }
