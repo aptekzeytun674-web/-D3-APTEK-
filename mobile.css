@@ -1,94 +1,14 @@
-/* Responsive layout: linked directly by index.html and loaded after style.css. */
-:root { color-scheme: light; }
-html { scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
-body { min-width: 320px; overflow-x: clip; }
-img, iframe { max-width: 100%; }
-button, input, select, textarea { font: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #18a57a88; outline-offset: 2px; }
-.container, .header-inner, .hero-grid, .contact-grid, .app-banner, .med-grid { min-width: 0; }
-.header-cta { min-width: 0; }
-.med-card, .med-title, .med-short, .med-active { min-width: 0; overflow-wrap: anywhere; }
-.map-box { min-width: 0; }
-.map-box iframe { display: block; width: 100%; min-height: 320px; }
-
-/* Compact navigation on tablets and narrow laptop windows. */
-@media (max-width: 1080px) {
-  .header-inner { height: auto; min-height: 68px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
-  .header .nav { display: none; }
-  .header-cta { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
-}
-
 @media (max-width: 760px) {
-  .container { padding-left: 16px; padding-right: 16px; }
-  .topbar { font-size: 12px; }
-  .topbar-inner { justify-content: center; }
-  .topbar-info, .topbar-actions { justify-content: center; gap: 8px 12px; }
-  .header-inner { justify-content: space-between; gap: 10px; }
-  .brand { gap: 8px; }
-  .brand-logo { width: 38px; height: 38px; }
-  .brand-name { font-size: 16px; }
-  .header-cta { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .header-cta #installAppHeaderBtn { display: none; }
-  .header-cta .btn { min-width: 0; min-height: 44px; padding: 8px; font-size: 12px; white-space: normal; }
-  .hero { padding: 36px 0 30px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .hero h1 { font-size: clamp(29px, 8vw, 38px); }
-  .hero p { font-size: 15px; }
-  .hero-buttons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-bottom: 22px; }
-  .hero-buttons .btn { width: 100%; white-space: normal; }
-  .hero-stats { gap: 14px 20px; }
-  .hero-stats > div { flex: 1 1 40%; }
-  .hero-card { padding: 20px; }
-  .section { padding: 38px 0; }
-  .section-head { align-items: flex-start; }
-  .section-head h2 { font-size: 24px; }
-  .section-head p { font-size: 14px; }
-  .toggle-stock { width: 100%; }
-  .search-box input { min-height: 48px; font-size: 16px; }
-  .categories { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 2px 1px 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-  .cat-btn { flex: 0 0 auto; }
-  .med-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .med-card { padding: 12px; gap: 10px; border-radius: 14px; }
-  .med-img-wrap { height: 112px; }
-  .med-badges { justify-content: flex-start; gap: 5px; }
-  .pill { font-size: 10px; padding: 4px 7px; }
-  .med-title { font-size: 14px; line-height: 1.35; }
-  .med-active { font-size: 11px; }
-  .med-short { font-size: 12px; line-height: 1.4; }
-  .med-footer { align-items: flex-start; flex-direction: column; }
-  .med-price { font-size: 16px; }
-  .med-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .med-actions .btn { min-width: 0; white-space: normal; }
-  .btn-sm { padding: 8px 6px; font-size: 11px; }
-  .app-banner { padding: 22px 18px; grid-template-columns: minmax(0, 1fr); }
-  .app-banner h2 { font-size: 24px; }
-  .app-buttons { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .app-buttons .btn { width: 100%; white-space: normal; }
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-card { padding: 20px; }
-  .contact-buttons { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .contact-buttons .btn { width: 100%; white-space: normal; }
-  .map-box, .map-box iframe { min-height: 260px; }
-  .modal { padding: 10px; }
-  .modal-box { width: 100%; padding: 22px 18px; max-height: 92dvh; border-radius: 18px; }
-  .float-wa { width: 50px; height: 50px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .catalog-message { grid-column: 1 / -1; color: var(--text-muted); padding: 18px 0; }
+  .medical-review-note { background: var(--warn-bg); color: #714812; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+  .detail-description { margin-top: 10px; }
+  .modal-open { overflow: hidden; }
+  .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 }
-
-@media (max-width: 420px) {
-  .topbar-info { gap: 6px; }
-  .topbar-link { text-align: center; }
-  .med-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .med-card { padding: 15px; }
-  .med-img-wrap { height: 150px; }
-  .med-title { font-size: 17px; }
-  .med-active { font-size: 13px; }
-  .med-short { font-size: 14px; }
-  .med-footer { flex-direction: row; align-items: center; flex-wrap: wrap; }
-  .med-actions { width: auto; display: flex; flex-wrap: wrap; }
-  .med-actions .btn { min-height: 40px; font-size: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+@media (min-width: 761px) {
+  .catalog-message { grid-column: 1 / -1; color: var(--text-muted); padding: 18px 0; }
+  .medical-review-note { background: var(--warn-bg); color: #714812; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+  .detail-description { margin-top: 10px; }
+  .modal-open { overflow: hidden; }
+  .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 }
