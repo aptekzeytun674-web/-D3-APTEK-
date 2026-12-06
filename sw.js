@@ -1,5 +1,5 @@
-const CACHE_NAME = "d3-aptek-v3";
-const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./icon.svg", "./medicines.json"];
+const CACHE_NAME = "d3-aptek-v4";
+const ASSETS = ["./", "./index.html", "./style.css", "./mobile.css", "./app.js", "./manifest.json", "./icon.svg", "./medicines.json"];
 
 function normalizedRequest(request) {
   const url = new URL(request.url);
@@ -32,16 +32,13 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     try {
-      // Network-first prevents stale catalog and frontend files after a deployment.
       const response = await fetch(request);
       if (response.ok && response.type !== "opaque") await cache.put(key, response.clone());
       return response;
     } catch (error) {
       const cached = await cache.match(key);
       if (cached) return cached;
-      if (url.pathname.endsWith("/medicines.json")) {
-        return new Response("[]", { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
-      }
+      if (url.pathname.endsWith("/medicines.json")) return new Response("[]", { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
       if (request.mode === "navigate") return (await cache.match("./index.html")) || Response.error();
       return Response.error();
     }
